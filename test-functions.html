@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Function Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .test-section h3 {
+            color: #25D366;
+            margin-top: 0;
+        }
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #25D366;
+        }
+        .test-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .test-btn:hover {
+            background: #128C7E;
+        }
+        .test-result {
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+        .success { background: #d4f3c8; color: #2d5a16; }
+        .error { background: #f8d7da; color: #721c24; }
+        .pending { background: #fff3cd; color: #856404; }
+        #whatsapp-frame {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #25D366;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .instructions {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0288d1;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 WhatsApp Function Test Suite</h1>
+        
+        <div class="instructions">
+            <h3>📋 Testing Instructions:</h3>
+            <p><strong>1.</strong> Open the WhatsApp app below in the iframe</p>
+            <p><strong>2.</strong> Use the test buttons to systematically test each function</p>
+            <p><strong>3.</strong> Mark functions as ✅ PASS or ❌ FAIL based on behavior</p>
+            <p><strong>4.</strong> Test persistence by refreshing and checking if data remains</p>
+        </div>
+
+        <!-- Core Messaging Tests -->
+        <div class="test-section">
+            <h3>💬 Core Messaging Functions</h3>
+            
+            <div class="test-item">
+                <span>Send text message and auto-save</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('msg-send', 'pending')">Test</button>
+                    <span id="msg-send" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Message input auto-resize</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('msg-resize', 'pending')">Test</button>
+                    <span id="msg-resize" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Enter key to send message</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('msg-enter', 'pending')">Test</button>
+                    <span id="msg-enter" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Voice/Send button toggle</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('btn-toggle', 'pending')">Test</button>
+                    <span id="btn-toggle" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Management Tests -->
+        <div class="test-section">
+            <h3>👥 Chat Management Functions</h3>
+            
+            <div class="test-item">
+                <span>Open existing chat</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('chat-open', 'pending')">Test</button>
+                    <span id="chat-open" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Create new chat</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('chat-new', 'pending')">Test</button>
+                    <span id="chat-new" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Search chats functionality</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('chat-search', 'pending')">Test</button>
+                    <span id="chat-search" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Filter tabs (All/Unread/Groups)</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('chat-filter', 'pending')">Test</button>
+                    <span id="chat-filter" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emoji and Media Tests -->
+        <div class="test-section">
+            <h3>😀 Emoji & Media Functions</h3>
+            
+            <div class="test-item">
+                <span>Open emoji picker</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('emoji-open', 'pending')">Test</button>
+                    <span id="emoji-open" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Select emoji categories</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('emoji-cat', 'pending')">Test</button>
+                    <span id="emoji-cat" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Insert emoji into message</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('emoji-insert', 'pending')">Test</button>
+                    <span id="emoji-insert" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Voice recording modal</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('voice-modal', 'pending')">Test</button>
+                    <span id="voice-modal" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Actions Tests -->
+        <div class="test-section">
+            <h3>🔧 Header & Action Functions</h3>
+            
+            <div class="test-item">
+                <span>Profile button</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('profile-btn', 'pending')">Test</button>
+                    <span id="profile-btn" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Status button</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('status-btn', 'pending')">Test</button>
+                    <span id="status-btn" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Settings button</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('settings-btn', 'pending')">Test</button>
+                    <span id="settings-btn" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Video call button</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('video-call', 'pending')">Test</button>
+                    <span id="video-call" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Voice call button</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('voice-call', 'pending')">Test</button>
+                    <span id="voice-call" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Persistence Tests -->
+        <div class="test-section">
+            <h3>💾 Persistence Functions</h3>
+            
+            <div class="test-item">
+                <span>Auto-save on message send</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('persist-save', 'pending')">Test</button>
+                    <span id="persist-save" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Data restoration on refresh</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('persist-restore', 'pending')">Test</button>
+                    <span id="persist-restore" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Active chat memory</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('persist-active', 'pending')">Test</button>
+                    <span id="persist-active" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <span>Clear data function</span>
+                <div>
+                    <button class="test-btn" onclick="testResult('persist-clear', 'pending')">Test</button>
+                    <span id="persist-clear" class="test-result pending">PENDING</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Results Summary -->
+        <div class="test-section">
+            <h3>📊 Test Results Summary</h3>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <div>✅ Passed: <strong id="pass-count">0</strong></div>
+                <div>❌ Failed: <strong id="fail-count">0</strong></div>
+                <div>⏳ Pending: <strong id="pending-count">20</strong></div>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button class="test-btn" onclick="resetAllTests()" style="background: #dc3545;">Reset All Tests</button>
+                <button class="test-btn" onclick="refreshWhatsApp()" style="background: #007bff;">Refresh WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- WhatsApp App Frame -->
+        <iframe id="whatsapp-frame" src="enhanced-whatsapp-fixed.html"></iframe>
+    </div>
+
+    <script>
+        function testResult(testId, result) {
+            const element = document.getElementById(testId);
+            element.className = `test-result ${result}`;
+            
+            switch(result) {
+                case 'success':
+                    element.textContent = '✅ PASS';
+                    break;
+                case 'error':
+                    element.textContent = '❌ FAIL';
+                    break;
+                case 'pending':
+                    element.textContent = '⏳ TEST';
+                    break;
+            }
+            
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const passed = document.querySelectorAll('.test-result.success').length;
+            const failed = document.querySelectorAll('.test-result.error').length;
+            const pending = document.querySelectorAll('.test-result.pending').length;
+            
+            document.getElementById('pass-count').textContent = passed;
+            document.getElementById('fail-count').textContent = failed;
+            document.getElementById('pending-count').textContent = pending;
+        }
+
+        function resetAllTests() {
+            document.querySelectorAll('.test-result').forEach(element => {
+                element.className = 'test-result pending';
+                element.textContent = 'PENDING';
+            });
+            updateCounts();
+        }
+
+        function refreshWhatsApp() {
+            document.getElementById('whatsapp-frame').src = 'enhanced-whatsapp-fixed.html?' + Date.now();
+        }
+
+        // Test instructions
+        console.log('🧪 WhatsApp Function Test Suite Loaded');
+        console.log('📋 Instructions:');
+        console.log('1. Use the test buttons to mark each function as PASS/FAIL');
+        console.log('2. Click "Test" to mark as "⏳ TEST", then mark result');
+        console.log('3. Use resetAllTests() to reset all tests');
+        console.log('4. Use refreshWhatsApp() to reload the app');
+    </script>
+</body>
+</html>

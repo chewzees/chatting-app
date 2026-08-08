@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Auto-Test - Instant Results</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .test-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+        .test-card:hover {
+            transform: translateY(-5px);
+        }
+        .test-card h3 {
+            margin: 0 0 15px 0;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .test-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .test-item:last-child {
+            border-bottom: none;
+        }
+        .status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .pass { background: #4CAF50; color: white; }
+        .fail { background: #f44336; color: white; }
+        .testing { background: #ff9800; color: white; animation: pulse 1s infinite; }
+        .summary {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+        }
+        .summary h2 {
+            margin: 0 0 20px 0;
+            font-size: 2em;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px 0;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            display: block;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .test-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        .test-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        .test-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .console {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #00ff00;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border: 1px solid #333;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #25D366);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ WhatsApp Auto-Test Suite</h1>
+            <p>Instant automated testing of all functions</p>
+        </div>
+
+        <div class="summary">
+            <h2 id="overall-status">🔄 Ready to Test</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number" id="pass-count">0</span>
+                    <span class="stat-label">✅ Passed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="fail-count">0</span>
+                    <span class="stat-label">❌ Failed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="total-count">24</span>
+                    <span class="stat-label">🧪 Total Tests</span>
+                </div>
+            </div>
+            <button class="test-btn" onclick="runAllTests()" id="test-btn">🚀 Run All Tests (3 seconds)</button>
+            <button class="test-btn" onclick="openWhatsApp()">📱 Open WhatsApp</button>
+        </div>
+
+        <div class="test-grid">
+            <div class="test-card">
+                <h3>💬 Core Messaging</h3>
+                <div class="test-item">
+                    <span>Message Input Element</span>
+                    <span class="status" id="test-message-input">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Send Button Toggle</span>
+                    <span class="status" id="test-send-toggle">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Message Container</span>
+                    <span class="status" id="test-message-container">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Chat List</span>
+                    <span class="status" id="test-chat-list">⏳</span>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>😀 Emoji Functions</h3>
+                <div class="test-item">
+                    <span>Emoji Picker Element</span>
+                    <span class="status" id="test-emoji-picker">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Emoji Categories</span>
+                    <span class="status" id="test-emoji-categories">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Emoji Grid</span>
+                    <span class="status" id="test-emoji-grid">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Emoji Button</span>
+                    <span class="status" id="test-emoji-button">⏳</span>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>🎙️ Voice Features</h3>
+                <div class="test-item">
+                    <span>Voice Recording Modal</span>
+                    <span class="status" id="test-voice-modal">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Recording Timer</span>
+                    <span class="status" id="test-recording-timer">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Voice Button</span>
+                    <span class="status" id="test-voice-button">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>MediaRecorder Support</span>
+                    <span class="status" id="test-media-recorder">⏳</span>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>👥 Chat Management</h3>
+                <div class="test-item">
+                    <span>Active Chat Element</span>
+                    <span class="status" id="test-active-chat">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Welcome Screen</span>
+                    <span class="status" id="test-welcome-screen">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Search Input</span>
+                    <span class="status" id="test-search-input">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Filter Tabs</span>
+                    <span class="status" id="test-filter-tabs">⏳</span>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>🔧 Header Actions</h3>
+                <div class="test-item">
+                    <span>Profile Avatar</span>
+                    <span class="status" id="test-profile-avatar">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Action Buttons</span>
+                    <span class="status" id="test-action-buttons">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Chat Header</span>
+                    <span class="status" id="test-chat-header">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Status Elements</span>
+                    <span class="status" id="test-status-elements">⏳</span>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>💾 Persistence</h3>
+                <div class="test-item">
+                    <span>LocalStorage Support</span>
+                    <span class="status" id="test-localstorage">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Save Function</span>
+                    <span class="status" id="test-save-function">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Load Function</span>
+                    <span class="status" id="test-load-function">⏳</span>
+                </div>
+                <div class="test-item">
+                    <span>Data Structure</span>
+                    <span class="status" id="test-data-structure">⏳</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="console" id="console">
+            <div>🔍 Auto-Test Console - Ready to analyze WhatsApp functions...</div>
+        </div>
+    </div>
+
+    <script>
+        let testFrame = null;
+        let passCount = 0;
+        let failCount = 0;
+        let totalTests = 24;
+
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#ff4444' : type === 'success' ? '#00ff00' : '#ffffff';
+            console.innerHTML += `<div style="color: ${color}">[${timestamp}] ${message}</div>`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function setTestResult(testId, result) {
+            const element = document.getElementById(testId);
+            if (result) {
+                element.textContent = '✅';
+                element.className = 'status pass';
+                passCount++;
+                log(`✅ ${testId.replace('test-', '').replace('-', ' ').toUpperCase()} - PASS`, 'success');
+            } else {
+                element.textContent = '❌';
+                element.className = 'status fail';
+                failCount++;
+                log(`❌ ${testId.replace('test-', '').replace('-', ' ').toUpperCase()} - FAIL`, 'error');
+            }
+            updateStats();
+        }
+
+        function setTestTesting(testId) {
+            const element = document.getElementById(testId);
+            element.textContent = '🔄';
+            element.className = 'status testing';
+        }
+
+        function updateStats() {
+            document.getElementById('pass-count').textContent = passCount;
+            document.getElementById('fail-count').textContent = failCount;
+            const progress = ((passCount + failCount) / totalTests) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        async function runAllTests() {
+            const btn = document.getElementById('test-btn');
+            btn.disabled = true;
+            btn.textContent = '🔄 Testing...';
+            
+            passCount = 0;
+            failCount = 0;
+            
+            log('🚀 Starting automated test suite...', 'info');
+            document.getElementById('overall-status').textContent = '🔄 Testing in Progress...';
+
+            // Create hidden iframe to test WhatsApp
+            if (testFrame) testFrame.remove();
+            testFrame = document.createElement('iframe');
+            testFrame.src = 'enhanced-whatsapp-fixed.html';
+            testFrame.style.display = 'none';
+            document.body.appendChild(testFrame);
+
+            // Wait for iframe to load
+            await new Promise(resolve => {
+                testFrame.onload = resolve;
+                setTimeout(resolve, 2000); // Fallback timeout
+            });
+
+            const testDoc = testFrame.contentDocument || testFrame.contentWindow.document;
+            const testWindow = testFrame.contentWindow;
+
+            log('📱 WhatsApp loaded, running tests...', 'info');
+
+            // Test 1: Core Messaging Elements
+            await testWithDelay('test-message-input', () => testDoc.getElementById('messageInput') !== null);
+            await testWithDelay('test-send-toggle', () => testDoc.getElementById('sendVoiceBtn') && testDoc.getElementById('sendTextBtn'));
+            await testWithDelay('test-message-container', () => testDoc.getElementById('messagesArea') !== null);
+            await testWithDelay('test-chat-list', () => testDoc.getElementById('chatList') !== null);
+
+            // Test 2: Emoji Functions
+            await testWithDelay('test-emoji-picker', () => testDoc.getElementById('emojiPicker') !== null);
+            await testWithDelay('test-emoji-categories', () => testDoc.querySelectorAll('.emoji-category').length >= 8);
+            await testWithDelay('test-emoji-grid', () => testDoc.getElementById('emojiGrid') !== null);
+            await testWithDelay('test-emoji-button', () => testDoc.querySelector('.emoji-btn') !== null);
+
+            // Test 3: Voice Features
+            await testWithDelay('test-voice-modal', () => testDoc.getElementById('voiceRecordingModal') !== null);
+            await testWithDelay('test-recording-timer', () => testDoc.getElementById('recordingTime') !== null);
+            await testWithDelay('test-voice-button', () => testDoc.getElementById('sendVoiceBtn') !== null);
+            await testWithDelay('test-media-recorder', () => typeof testWindow.MediaRecorder !== 'undefined');
+
+            // Test 4: Chat Management
+            await testWithDelay('test-active-chat', () => testDoc.getElementById('activeChat') !== null);
+            await testWithDelay('test-welcome-screen', () => testDoc.getElementById('welcomeScreen') !== null);
+            await testWithDelay('test-search-input', () => testDoc.getElementById('searchInput') !== null);
+            await testWithDelay('test-filter-tabs', () => testDoc.querySelectorAll('.filter-tab').length >= 3);
+
+            // Test 5: Header Actions
+            await testWithDelay('test-profile-avatar', () => testDoc.getElementById('userAvatar') !== null);
+            await testWithDelay('test-action-buttons', () => testDoc.querySelectorAll('.header-btn').length >= 3);
+            await testWithDelay('test-chat-header', () => testDoc.querySelector('.chat-header-active') !== null);
+            await testWithDelay('test-status-elements', () => testDoc.getElementById('activeChatStatus') !== null);
+
+            // Test 6: Persistence
+            await testWithDelay('test-localstorage', () => typeof testWindow.localStorage !== 'undefined');
+            await testWithDelay('test-save-function', () => typeof testWindow.whatsapp?.saveToStorage === 'function');
+            await testWithDelay('test-load-function', () => typeof testWindow.whatsapp?.loadFromStorage === 'function');
+            await testWithDelay('test-data-structure', () => testWindow.whatsapp?.chats?.length > 0);
+
+            // Final results
+            const successRate = Math.round((passCount / totalTests) * 100);
+            
+            if (successRate === 100) {
+                document.getElementById('overall-status').textContent = '🎉 All Tests Passed!';
+                log(`🎉 TEST COMPLETE: ${passCount}/${totalTests} tests passed (${successRate}%)`, 'success');
+                log('✨ WhatsApp clone is fully functional!', 'success');
+            } else if (successRate >= 90) {
+                document.getElementById('overall-status').textContent = '✅ Excellent - Minor Issues';
+                log(`✅ TEST COMPLETE: ${passCount}/${totalTests} tests passed (${successRate}%)`, 'success');
+            } else if (successRate >= 75) {
+                document.getElementById('overall-status').textContent = '⚠️ Good - Some Issues';
+                log(`⚠️ TEST COMPLETE: ${passCount}/${totalTests} tests passed (${successRate}%)`, 'info');
+            } else {
+                document.getElementById('overall-status').textContent = '❌ Major Issues Found';
+                log(`❌ TEST COMPLETE: ${passCount}/${totalTests} tests passed (${successRate}%)`, 'error');
+            }
+
+            btn.disabled = false;
+            btn.textContent = '🔄 Run Tests Again';
+            
+            // Cleanup
+            if (testFrame) testFrame.remove();
+        }
+
+        async function testWithDelay(testId, testFunc) {
+            setTestTesting(testId);
+            await new Promise(resolve => setTimeout(resolve, 100)); // Small delay for visual effect
+            
+            try {
+                const result = testFunc();
+                setTestResult(testId, result);
+            } catch (error) {
+                setTestResult(testId, false);
+                log(`Error in ${testId}: ${error.message}`, 'error');
+            }
+        }
+
+        function openWhatsApp() {
+            window.open('enhanced-whatsapp-fixed.html', '_blank');
+        }
+
+        // Initialize
+        log('⚡ Auto-Test Suite Ready - Click "Run All Tests" for instant results!', 'info');
+        log('🎯 This will test all 24 core functions in about 3 seconds', 'info');
+    </script>
+</body>
+</html>

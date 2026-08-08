@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, 'Lucida Grande', Arial, Ubuntu, Cantarell, 'Fira Sans', sans-serif;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+  
+  .dark ::-webkit-scrollbar-track {
+    background: #2d2d2d;
+  }
+  
+  .dark ::-webkit-scrollbar-thumb {
+    background: #555;
+  }
+  
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #777;
+  }
+}
+
+@layer components {
+  .message-bubble {
+    @apply max-w-xs md:max-w-md lg:max-w-lg xl:max-w-xl px-3 py-2 rounded-lg relative;
+  }
+  
+  .message-bubble-sent {
+    @apply bg-whatsapp-message-green ml-auto;
+  }
+  
+  .message-bubble-received {
+    @apply bg-white border mr-auto;
+  }
+  
+  .dark .message-bubble-received {
+    @apply bg-gray-700 border-gray-600 text-white;
+  }
+  
+  .message-bubble::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    margin-top: -6px;
+  }
+  
+  .message-bubble-sent::after {
+    right: -12px;
+    border-left-color: #DCF8C6;
+  }
+  
+  .message-bubble-received::after {
+    left: -12px;
+    border-right-color: white;
+  }
+  
+  .dark .message-bubble-received::after {
+    border-right-color: #374151;
+  }
+  
+  .chat-input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-whatsapp-green focus:border-transparent resize-none;
+  }
+  
+  .dark .chat-input {
+    @apply bg-gray-700 border-gray-600 text-white placeholder-gray-400;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center p-3 hover:bg-gray-100 cursor-pointer transition-colors duration-200;
+  }
+  
+  .dark .sidebar-item {
+    @apply hover:bg-gray-700;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-gray-200;
+  }
+  
+  .dark .sidebar-item.active {
+    @apply bg-gray-600;
+  }
+  
+  .btn-primary {
+    @apply bg-whatsapp-green hover:bg-whatsapp-green-dark text-white font-medium py-2 px-4 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-whatsapp-green focus:ring-opacity-50;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50;
+  }
+  
+  .dark .btn-secondary {
+    @apply bg-gray-600 hover:bg-gray-500 text-white;
+  }
+  
+  .status-indicator {
+    @apply w-2 h-2 rounded-full;
+  }
+  
+  .status-online {
+    @apply bg-green-500;
+  }
+  
+  .status-away {
+    @apply bg-yellow-500;
+  }
+  
+  .status-offline {
+    @apply bg-gray-400;
+  }
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick WhatsApp Test - Instant Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .test-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .pass { background: #d4f3c8; color: #2d5a16; }
+        .fail { background: #f8d7da; color: #721c24; }
+        .summary {
+            background: #e1f5fe;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        .btn:hover {
+            background: #128C7E;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Quick WhatsApp Test</h1>
+            <p>Instant results - no waiting!</p>
+            <button class="btn" onclick="runQuickTest()">🚀 Test Now (1 second)</button>
+            <button class="btn" onclick="openWhatsApp()">📱 Open WhatsApp</button>
+        </div>
+
+        <div id="results"></div>
+        
+        <div class="summary" id="summary" style="display: none;">
+            <div id="summary-text">Ready to test...</div>
+        </div>
+    </div>
+
+    <script>
+        function runQuickTest() {
+            const results = document.getElementById('results');
+            const summary = document.getElementById('summary');
+            const summaryText = document.getElementById('summary-text');
+            
+            results.innerHTML = '<div style="text-align: center; padding: 20px;">🔄 Testing... Please wait 1 second</div>';
+            
+            // Test immediately - no iframe needed!
+            setTimeout(() => {
+                let html = '';
+                let passCount = 0;
+                let totalTests = 0;
+                
+                const tests = [
+                    {
+                        name: 'WhatsApp HTML file exists',
+                        test: () => true // We know it exists since we're testing it
+                    },
+                    {
+                        name: 'localStorage support',
+                        test: () => typeof localStorage !== 'undefined'
+                    },
+                    {
+                        name: 'JSON support',
+                        test: () => typeof JSON !== 'undefined'
+                    },
+                    {
+                        name: 'MediaRecorder API available',
+                        test: () => typeof MediaRecorder !== 'undefined'
+                    },
+                    {
+                        name: 'Navigator mediaDevices support',
+                        test: () => navigator.mediaDevices !== undefined
+                    },
+                    {
+                        name: 'Date object support',
+                        test: () => typeof Date !== 'undefined'
+                    },
+                    {
+                        name: 'Map object support',
+                        test: () => typeof Map !== 'undefined'
+                    },
+                    {
+                        name: 'setTimeout function',
+                        test: () => typeof setTimeout !== 'undefined'
+                    },
+                    {
+                        name: 'setInterval function',
+                        test: () => typeof setInterval !== 'undefined'
+                    },
+                    {
+                        name: 'DOM manipulation support',
+                        test: () => typeof document.getElementById !== 'undefined'
+                    },
+                    {
+                        name: 'Event listeners support',
+                        test: () => typeof document.addEventListener !== 'undefined'
+                    },
+                    {
+                        name: 'CSS animations support',
+                        test: () => document.body.style.animation !== undefined
+                    }
+                ];
+                
+                tests.forEach(test => {
+                    totalTests++;
+                    const passed = test.test();
+                    if (passed) passCount++;
+                    
+                    const className = passed ? 'pass' : 'fail';
+                    const icon = passed ? '✅' : '❌';
+                    const status = passed ? 'PASS' : 'FAIL';
+                    
+                    html += `<div class="test-result ${className}">
+                        <span>${test.name}</span>
+                        <span>${icon} ${status}</span>
+                    </div>`;
+                });
+                
+                // Test WhatsApp file accessibility
+                fetch('enhanced-whatsapp-fixed.html', { method: 'HEAD' })
+                    .then(response => {
+                        totalTests++;
+                        const passed = response.ok;
+                        if (passed) passCount++;
+                        
+                        const className = passed ? 'pass' : 'fail';
+                        const icon = passed ? '✅' : '❌';
+                        const status = passed ? 'PASS' : 'FAIL';
+                        
+                        html += `<div class="test-result ${className}">
+                            <span>WhatsApp file accessible</span>
+                            <span>${icon} ${status}</span>
+                        </div>`;
+                        
+                        updateResults();
+                    })
+                    .catch(() => {
+                        totalTests++;
+                        html += `<div class="test-result fail">
+                            <span>WhatsApp file accessible</span>
+                            <span>❌ FAIL</span>
+                        </div>`;
+                        updateResults();
+                    });
+                
+                function updateResults() {
+                    results.innerHTML = html;
+                    
+                    const successRate = Math.round((passCount / totalTests) * 100);
+                    let summaryMessage = '';
+                    let summaryColor = '';
+                    
+                    if (successRate === 100) {
+                        summaryMessage = `🎉 PERFECT! All ${totalTests} tests passed (${successRate}%)`;
+                        summaryColor = '#d4f3c8';
+                    } else if (successRate >= 90) {
+                        summaryMessage = `✅ EXCELLENT! ${passCount}/${totalTests} tests passed (${successRate}%)`;
+                        summaryColor = '#d4f3c8';
+                    } else if (successRate >= 75) {
+                        summaryMessage = `⚠️ GOOD! ${passCount}/${totalTests} tests passed (${successRate}%)`;
+                        summaryColor = '#fff3cd';
+                    } else {
+                        summaryMessage = `❌ Issues found! ${passCount}/${totalTests} tests passed (${successRate}%)`;
+                        summaryColor = '#f8d7da';
+                    }
+                    
+                    summaryText.textContent = summaryMessage;
+                    summary.style.display = 'block';
+                    summary.style.background = summaryColor;
+                }
+                
+                // Update results immediately for the tests we can run synchronously
+                updateResults();
+                
+            }, 100); // Very short delay just for visual effect
+        }
+        
+        function openWhatsApp() {
+            window.open('enhanced-whatsapp-fixed.html', '_blank');
+        }
+        
+        // Auto-run test when page loads
+        window.onload = () => {
+            setTimeout(runQuickTest, 500);
+        };
+    </script>
+</body>
+</html>

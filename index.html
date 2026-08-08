@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Clone</title>
+    <link rel="stylesheet" href="/dist/output.css">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="theme-color" content="#25D366">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="WhatsApp Clone">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .emoji-picker {
+            display: none;
+            position: absolute;
+            bottom: 60px;
+            right: 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .emoji-picker.show {
+            display: block;
+        }
+        
+        .emoji {
+            cursor: pointer;
+            padding: 4px;
+            margin: 2px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .emoji:hover {
+            background: #f0f0f0;
+        }
+        
+        .recording {
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .message-time {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .dark .message-time {
+            color: #aaa;
+        }
+        
+        .voice-message {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 200px;
+        }
+        
+        .voice-waveform {
+            flex: 1;
+            height: 30px;
+            background: linear-gradient(90deg, #25D366 0%, #128C7E 100%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .voice-waveform::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: rgba(255,255,255,0.3);
+            border-radius: 15px;
+            transition: width 0.1s ease;
+        }
+        
+        .notification-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+            max-width: 300px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification-popup.show {
+            transform: translateX(0);
+        }
+        
+        .dark .notification-popup {
+            background: #374151;
+            border-color: #4B5563;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .desktop-only { display: none !important; }
+            .mobile-header { display: flex !important; }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-only { display: none !important; }
+            .mobile-header { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-200">
+    <!-- WhatsApp-Style Login/Register Page -->
+    <div id="authModal" class="fixed inset-0 bg-gradient-to-br from-green-100 via-white to-green-50 flex items-center justify-center z-50">
+        <!-- Background Pattern (WhatsApp style) -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><pattern id=%22whatsapp-pattern%22 patternUnits=%22userSpaceOnUse%22 width=%2220%22 height=%2220%22><circle cx=%2210%22 cy=%2210%22 r=%221%22 fill=%22%2325D366%22 opacity=%220.3%22/></pattern></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23whatsapp-pattern)%22/></svg>');"></div>
+        </div>
+        
+        <div class="relative w-full max-w-sm mx-4 animate-fade-in">
+            <!-- WhatsApp Logo and Branding -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-whatsapp-green rounded-full mb-6 shadow-lg animate-bounce-subtle">
+                    <i class="fab fa-whatsapp text-4xl text-white"></i>
+                </div>
+                <h1 class="text-3xl font-light text-gray-800 mb-2">WhatsApp</h1>
+                <p class="text-gray-600 text-sm font-light">Simple. Secure. Reliable messaging.</p>
+            </div>
+            
+            <!-- Auth Container -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 backdrop-blur-sm border border-white/20">
+                <!-- Tab Navigation -->
+                <div class="flex mb-8 bg-gray-100 rounded-full p-1">
+                    <button id="loginTab" class="flex-1 py-3 px-6 text-center font-medium rounded-full transition-all duration-300 bg-whatsapp-green text-white shadow-md">
+                        Sign In
+                    </button>
+                    <button id="registerTab" class="flex-1 py-3 px-6 text-center font-medium rounded-full transition-all duration-300 text-gray-600 hover:text-gray-800">
+                        Sign Up
+                    </button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="space-y-6">
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" id="loginUsername" placeholder="Username or phone number" required
+                                   class="w-full pl-12 pr-4 py-4 border-0 border-b-2 border-gray-200 bg-transparent focus:outline-none focus:border-whatsapp-green transition-colors duration-300 text-gray-800 placeholder-gray-500">
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" id="loginPassword" placeholder="Password" required
+                                   class="w-full pl-12 pr-4 py-4 border-0 border-b-2 border-gray-200 bg-transparent focus:outline-none focus:border-whatsapp-green transition-colors duration-300 text-gray-800 placeholder-gray-500">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center text-gray-600">
+                            <input type="checkbox" class="rounded border-gray-300 text-whatsapp-green shadow-sm focus:border-whatsapp-green focus:ring focus:ring-whatsapp-green focus:ring-opacity-50">
+                            <span class="ml-2">Remember me</span>
+                        </label>
+                        <a href="#" class="text-whatsapp-green hover:text-whatsapp-green-dark transition-colors">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-whatsapp-green hover:bg-whatsapp-green-dark text-white font-medium py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                    </button>
+                    
+                    <div class="text-center text-sm text-gray-600">
+                        Don't have an account? 
+                        <button type="button" onclick="document.getElementById('registerTab').click()" class="text-whatsapp-green hover:text-whatsapp-green-dark font-medium transition-colors">Sign up here</button>
+                    </div>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm" class="space-y-6 hidden">
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-user text-gray-400"></i>
+                            </div>
+                            <input type="text" id="registerName" placeholder="Full Name" required
+                                   class="w-full pl-12 pr-4 py-4 border-0 border-b-2 border-gray-200 bg-transparent focus:outline-none focus:border-whatsapp-green transition-colors duration-300 text-gray-800 placeholder-gray-500">
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-at text-gray-400"></i>
+                            </div>
+                            <input type="text" id="registerUsername" placeholder="Username" required
+                                   class="w-full pl-12 pr-4 py-4 border-0 border-b-2 border-gray-200 bg-transparent focus:outline-none focus:border-whatsapp-green transition-colors duration-300 text-gray-800 placeholder-gray-500">
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-phone text-gray-400"></i>
+                            </div>
+                            <input type="tel" id="registerPhone" placeholder="Phone Number (optional)" 
+                                   class="w-full pl-12 pr-4 py-4 border-0 border-b-2 border-gray-200 bg-transparent focus:outline-none focus:border-whatsapp-green transition-colors duration-300 text-gray-800 placeholder-gray-500">
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="fas fa-lock text-gray-400"></i>
+                            </div>
+                            <input type="password" id="registerPassword" placeholder="Password" required
+                                   class="w-full pl-12 pr-4 py-4 border-0 border-b-2 border-gray-200 bg-transparent focus:outline-none focus:border-whatsapp-green transition-colors duration-300 text-gray-800 placeholder-gray-500">
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start text-sm">
+                        <input type="checkbox" required class="mt-1 rounded border-gray-300 text-whatsapp-green shadow-sm focus:border-whatsapp-green focus:ring focus:ring-whatsapp-green focus:ring-opacity-50">
+                        <span class="ml-2 text-gray-600">
+                            I agree to WhatsApp's 
+                            <a href="#" class="text-whatsapp-green hover:text-whatsapp-green-dark">Terms of Service</a> 
+                            and 
+                            <a href="#" class="text-whatsapp-green hover:text-whatsapp-green-dark">Privacy Policy</a>
+                        </span>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-whatsapp-green hover:bg-whatsapp-green-dark text-white font-medium py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <i class="fas fa-user-plus mr-2"></i>Create Account
+                    </button>
+                    
+                    <div class="text-center text-sm text-gray-600">
+                        Already have an account? 
+                        <button type="button" onclick="document.getElementById('loginTab').click()" class="text-whatsapp-green hover:text-whatsapp-green-dark font-medium transition-colors">Sign in here</button>
+                    </div>
+                </form>
+                
+                <!-- Error Message -->
+                <div id="authError" class="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm text-center hidden">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    <span></span>
+                </div>
+                
+                <!-- Demo Accounts Info -->
+                <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg text-blue-800 text-sm">
+                    <div class="flex items-start">
+                        <i class="fas fa-info-circle mt-0.5 mr-2"></i>
+                        <div>
+                            <p class="font-medium mb-1">Demo Accounts:</p>
+                            <p><strong>User 1:</strong> demo1 / demo</p>
+                            <p><strong>User 2:</strong> demo2 / demo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="text-center mt-8 text-gray-500 text-xs">
+                <p>WhatsApp Clone • Made with ❤️</p>
+                <p class="mt-1">End-to-end encrypted messaging</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="hidden h-screen flex">
+        <!-- WhatsApp-Style Sidebar -->
+        <div id="sidebar" class="w-full md:w-1/3 lg:w-1/4 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col">
+            <!-- WhatsApp Header -->
+            <div class="bg-whatsapp-teal text-white">
+                <!-- Main Header -->
+                <div class="p-4 flex items-center justify-between">
+                    <div class="flex items-center cursor-pointer" onclick="document.getElementById('settingsToggle').click()">
+                        <img id="userAvatar" src="" alt="Profile" class="w-10 h-10 rounded-full mr-3 border-2 border-white/20">
+                        <div class="hidden sm:block">
+                            <h2 id="userName" class="font-medium text-white"></h2>
+                            <div class="flex items-center">
+                                <div id="userStatus" class="status-indicator status-online mr-2"></div>
+                                <span class="text-xs opacity-75">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <button id="newChatBtn" class="p-2 hover:bg-whatsapp-green-dark rounded-full transition-colors" title="New chat">
+                            <i class="fas fa-comment"></i>
+                        </button>
+                        <div class="relative">
+                            <button id="moreOptions" class="p-2 hover:bg-whatsapp-green-dark rounded-full transition-colors" title="Menu">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <!-- Dropdown Menu -->
+                            <div id="headerDropdown" class="hidden absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-50">
+                                <button id="newGroupBtn" class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-users mr-3 text-gray-500"></i>New group
+                                </button>
+                                <button id="searchToggle" class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-search mr-3 text-gray-500"></i>Search
+                                </button>
+                                <button id="settingsToggle" class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-cog mr-3 text-gray-500"></i>Settings
+                                </button>
+                                <hr class="border-gray-200 dark:border-gray-700">
+                                <button id="themeToggle" class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-moon mr-3 text-gray-500"></i>Dark mode
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Status Updates Section -->
+                <div class="px-4 pb-2">
+                    <div class="flex items-center py-2 cursor-pointer hover:bg-whatsapp-green-dark/20 rounded-lg transition-colors">
+                        <div class="relative mr-3">
+                            <img id="userAvatarStatus" src="" alt="My Status" class="w-10 h-10 rounded-full border-2 border-white">
+                            <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-whatsapp-green rounded-full flex items-center justify-center border-2 border-whatsapp-teal">
+                                <i class="fas fa-plus text-white text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white font-medium text-sm">My Status</p>
+                            <p class="text-white/80 text-xs">Tap to add status update</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar (WhatsApp Style) -->
+            <div id="searchContainer" class="hidden border-b border-gray-200 dark:border-gray-700">
+                <div class="p-3 bg-gray-50 dark:bg-gray-700">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                        <input type="text" id="searchInput" placeholder="Search or start new chat" 
+                               class="w-full pl-10 pr-4 py-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-whatsapp-green focus:border-transparent dark:text-white placeholder-gray-500 dark:placeholder-gray-400">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Filter Tabs -->
+            <div class="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+                <div class="flex">
+                    <button class="flex-1 py-3 px-4 text-sm font-medium text-whatsapp-green border-b-2 border-whatsapp-green bg-white dark:bg-gray-800">
+                        All
+                    </button>
+                    <button class="flex-1 py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                        Unread
+                    </button>
+                    <button class="flex-1 py-3 px-4 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                        Groups
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat List -->
+            <div class="flex-1 overflow-y-auto bg-white dark:bg-gray-800">
+                <div id="chatList">
+                    <!-- Chat items will be populated here -->
+                </div>
+                
+                <!-- Empty State -->
+                <div id="emptyChatList" class="hidden flex flex-col items-center justify-center h-full text-center p-8">
+                    <i class="fas fa-comments text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
+                    <h3 class="text-lg font-medium text-gray-800 dark:text-white mb-2">No chats yet</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Start a conversation by selecting a contact</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WhatsApp Chat Area -->
+        <div id="chatArea" class="flex-1 flex flex-col hidden md:flex" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><pattern id=%22chat-pattern%22 patternUnits=%22userSpaceOnUse%22 width=%2250%22 height=%2250%22><path d=%22M0 25h50v50H0V25z%22 fill=%22%23f0f2f5%22 opacity=%220.1%22/><path d=%22M25 0v50h50V0H25z%22 fill=%22%23e3f2fd%22 opacity=%220.1%22/></pattern></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23chat-pattern)%22/></svg>');">
+            <!-- WhatsApp Welcome Screen -->
+            <div id="welcomeScreen" class="flex-1 flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+                <div class="text-center max-w-md px-8">
+                    <!-- WhatsApp Web Logo -->
+                    <div class="mb-8">
+                        <div class="inline-flex items-center justify-center w-32 h-32 bg-white dark:bg-gray-800 rounded-full shadow-2xl mb-6">
+                            <i class="fab fa-whatsapp text-6xl text-whatsapp-green"></i>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-3xl font-light text-gray-800 dark:text-white mb-4">WhatsApp Web</h1>
+                    
+                    <div class="space-y-3 text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        <p>Send and receive messages without keeping your phone online.</p>
+                        <p>Use WhatsApp on up to 4 linked devices and 1 phone at the same time.</p>
+                    </div>
+                    
+                    <!-- Features List -->
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-center justify-center space-x-3 text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-lock text-whatsapp-green"></i>
+                            <span class="text-sm">End-to-end encrypted</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-3 text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-sync text-whatsapp-green"></i>
+                            <span class="text-sm">Synced across devices</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-3 text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-bolt text-whatsapp-green"></i>
+                            <span class="text-sm">Fast and reliable</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Button -->
+                    <div class="mt-8">
+                        <button onclick="document.getElementById('searchToggle').click()" class="bg-whatsapp-green hover:bg-whatsapp-green-dark text-white px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            <i class="fas fa-search mr-2"></i>Start a conversation
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Chat -->
+            <div id="activeChat" class="hidden flex-1 flex flex-col">
+                <!-- WhatsApp Chat Header -->
+                <div class="bg-gray-100 dark:bg-gray-800 px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between shadow-sm">
+                    <div class="flex items-center flex-1">
+                        <button id="backToList" class="md:hidden mr-3 p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors">
+                            <i class="fas fa-arrow-left text-gray-600 dark:text-gray-400"></i>
+                        </button>
+                        <div class="relative mr-3 cursor-pointer" onclick="document.getElementById('chatMenu').click()">
+                            <img id="chatAvatar" src="" alt="Contact" class="w-10 h-10 rounded-full">
+                            <div id="contactOnlineStatus" class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white hidden"></div>
+                        </div>
+                        <div class="flex-1 cursor-pointer" onclick="document.getElementById('chatMenu').click()">
+                            <h3 id="chatName" class="font-medium text-gray-900 dark:text-white text-lg leading-tight"></h3>
+                            <div class="flex items-center space-x-1">
+                                <p id="chatStatus" class="text-sm text-gray-600 dark:text-gray-400"></p>
+                                <div id="typingDots" class="hidden flex space-x-1">
+                                    <div class="w-1 h-1 bg-gray-500 rounded-full animate-bounce"></div>
+                                    <div class="w-1 h-1 bg-gray-500 rounded-full animate-bounce" style="animation-delay: 0.1s;"></div>
+                                    <div class="w-1 h-1 bg-gray-500 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <button id="voiceCall" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full text-gray-600 dark:text-gray-400 transition-colors" title="Voice call">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button id="videoCall" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full text-gray-600 dark:text-gray-400 transition-colors" title="Video call">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button id="searchInChat" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full text-gray-600 dark:text-gray-400 transition-colors" title="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <div class="relative">
+                            <button id="chatMenu" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full text-gray-600 dark:text-gray-400 transition-colors" title="Menu">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <!-- Chat Menu Dropdown -->
+                            <div id="chatMenuDropdown" class="hidden absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-50">
+                                <button class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-user mr-3 text-gray-500"></i>Contact info
+                                </button>
+                                <button class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-image mr-3 text-gray-500"></i>Media, links, docs
+                                </button>
+                                <button class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-search mr-3 text-gray-500"></i>Search
+                                </button>
+                                <hr class="border-gray-200 dark:border-gray-700">
+                                <button class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-bell-slash mr-3 text-gray-500"></i>Mute notifications
+                                </button>
+                                <button class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <i class="fas fa-trash mr-3 text-red-500"></i>Delete chat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Messages Container -->
+                <div id="messagesContainer" class="flex-1 overflow-y-auto p-4 space-y-2" style="background-color: #efeae2; background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><pattern id=%22whatsapp-bg%22 patternUnits=%22userSpaceOnUse%22 width=%2240%22 height=%2240%22><circle cx=%2220%22 cy=%2220%22 r=%222%22 fill=%22%23d4d4d4%22 opacity=%220.3%22/><circle cx=%2210%22 cy=%2210%22 r=%221%22 fill=%22%23a8a8a8%22 opacity=%220.2%22/><circle cx=%2230%22 cy=%2210%22 r=%221%22 fill=%22%23a8a8a8%22 opacity=%220.2%22/><circle cx=%2210%22 cy=%2230%22 r=%221%22 fill=%22%23a8a8a8%22 opacity=%220.2%22/><circle cx=%2230%22 cy=%2230%22 r=%221%22 fill=%22%23a8a8a8%22 opacity=%220.2%22/></pattern></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23whatsapp-bg)%22/></svg>');">
+                    <!-- Messages will be populated here -->
+                    
+                    <!-- Empty Chat State -->
+                    <div id="emptyChatState" class="flex flex-col items-center justify-center h-full text-center">
+                        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg max-w-sm">
+                            <i class="fas fa-lock text-4xl text-gray-400 mb-4"></i>
+                            <h3 class="font-medium text-gray-800 dark:text-white mb-2">Your messages are secured</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">End-to-end encryption keeps your personal messages between you and the people you choose.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="hidden px-4 py-2">
+                    <div class="flex items-center space-x-2 text-gray-500 dark:text-gray-400">
+                        <div class="flex space-x-1">
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s;"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+                        </div>
+                        <span class="text-sm">typing...</span>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Message Input -->
+                <div class="bg-gray-100 dark:bg-gray-800 px-4 py-3 border-t border-gray-200 dark:border-gray-700">
+                    <div class="flex items-end space-x-3">
+                        <!-- Attachment Button -->
+                        <div class="relative">
+                            <button id="attachButton" class="p-3 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full text-gray-600 dark:text-gray-400 transition-colors" title="Attach">
+                                <i class="fas fa-plus text-xl"></i>
+                            </button>
+                            <!-- Attachment Menu -->
+                            <div id="attachmentMenu" class="hidden absolute bottom-full left-0 mb-2 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 py-2 min-w-[180px]">
+                                <button onclick="document.getElementById('fileInput').click()" class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-file text-white text-sm"></i>
+                                    </div>
+                                    Document
+                                </button>
+                                <button onclick="document.getElementById('fileInput').click()" class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-image text-white text-sm"></i>
+                                    </div>
+                                    Photos & Videos
+                                </button>
+                                <button onclick="document.getElementById('fileInput').click()" class="w-full text-left px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center text-gray-800 dark:text-white">
+                                    <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-camera text-white text-sm"></i>
+                                    </div>
+                                    Camera
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Message Input Field -->
+                        <div class="flex-1 relative bg-white dark:bg-gray-700 rounded-3xl border border-gray-300 dark:border-gray-600 focus-within:border-whatsapp-green">
+                            <textarea id="messageInput" placeholder="Type a message" rows="1"
+                                    class="w-full px-4 py-3 pr-12 bg-transparent border-0 rounded-3xl resize-none focus:outline-none max-h-32 min-h-[48px] text-gray-800 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+                                    style="overflow-y: auto;"></textarea>
+                            <button id="emojiButton" class="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-full text-gray-500 dark:text-gray-400 transition-colors">
+                                <i class="fas fa-smile text-lg"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Voice/Send Button -->
+                        <div class="flex-shrink-0">
+                            <button id="voiceButton" class="p-3 bg-whatsapp-green hover:bg-whatsapp-green-dark rounded-full text-white transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105" title="Voice message">
+                                <i class="fas fa-microphone text-lg"></i>
+                            </button>
+                            <button id="sendButton" class="hidden p-3 bg-whatsapp-green hover:bg-whatsapp-green-dark rounded-full text-white transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105" title="Send">
+                                <i class="fas fa-paper-plane text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Chat View -->
+    <div id="mobileChatView" class="md:hidden hidden fixed inset-0 bg-white dark:bg-gray-900 z-40">
+        <!-- Will be populated when a chat is selected on mobile -->
+    </div>
+
+    <!-- Emoji Picker -->
+    <div id="emojiPicker" class="emoji-picker dark:bg-gray-700 dark:border-gray-600">
+        <div class="grid grid-cols-8 gap-1">
+            😀😃😄😁😆😅😂🤣😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🤭🤫🤥😶😐😑😬🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀☠️👽👾🤖🎃😺😸😹😻😼😽🙀😿😾
+        </div>
+    </div>
+
+    <!-- File Input -->
+    <input type="file" id="fileInput" class="hidden" accept="image/*,audio/*,.pdf,.doc,.docx" multiple>
+
+    <!-- Voice Recording Modal -->
+    <div id="voiceModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-sm w-full mx-4 text-center">
+            <div class="recording mb-4">
+                <i class="fas fa-microphone text-6xl text-red-500"></i>
+            </div>
+            <h3 class="text-lg font-medium text-gray-800 dark:text-white mb-2">Recording Voice Message</h3>
+            <p id="recordingTime" class="text-gray-600 dark:text-gray-300 mb-6">00:00</p>
+            <div class="flex justify-center space-x-4">
+                <button id="cancelRecording" class="btn-secondary">
+                    <i class="fas fa-times mr-2"></i>Cancel
+                </button>
+                <button id="stopRecording" class="btn-primary">
+                    <i class="fas fa-stop mr-2"></i>Send
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">Settings</h2>
+                <button id="closeSettings" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Profile Section -->
+                <div class="text-center">
+                    <img id="settingsAvatar" src="" alt="Profile" class="w-20 h-20 rounded-full mx-auto mb-4">
+                    <input type="text" id="settingsName" placeholder="Display Name"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-whatsapp-green dark:bg-gray-700 dark:text-white mb-3">
+                    <textarea id="settingsStatus" placeholder="Status message" rows="2"
+                             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-whatsapp-green dark:bg-gray-700 dark:text-white resize-none"></textarea>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <div class="flex items-center justify-between">
+                    <span class="font-medium text-gray-800 dark:text-white">Dark Theme</span>
+                    <button id="settingsThemeToggle" class="w-12 h-6 bg-gray-300 dark:bg-gray-600 rounded-full relative focus:outline-none">
+                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-200"></div>
+                    </button>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="flex items-center justify-between">
+                    <span class="font-medium text-gray-800 dark:text-white">Notifications</span>
+                    <button id="notificationsToggle" class="w-12 h-6 bg-gray-300 dark:bg-gray-600 rounded-full relative focus:outline-none">
+                        <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-200"></div>
+                    </button>
+                </div>
+                
+                <div class="flex justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
+                    <button id="saveSettings" class="btn-primary">
+                        <i class="fas fa-save mr-2"></i>Save Changes
+                    </button>
+                    <button id="logoutButton" class="btn-secondary text-red-600 dark:text-red-400">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Popup -->
+    <div id="notificationPopup" class="notification-popup">
+        <div class="flex items-start">
+            <img id="notifAvatar" src="" alt="Contact" class="w-10 h-10 rounded-full mr-3">
+            <div class="flex-1">
+                <h4 id="notifName" class="font-medium text-gray-800 dark:text-white"></h4>
+                <p id="notifMessage" class="text-sm text-gray-600 dark:text-gray-300"></p>
+            </div>
+            <button id="closeNotification" class="text-gray-400 hover:text-gray-600 ml-2">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

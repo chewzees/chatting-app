@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced WhatsApp Clone - Premium Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Enhanced WhatsApp Styling - Premium Edition */
+        :root {
+            --whatsapp-green: #25D366;
+            --whatsapp-green-dark: #128C7E;
+            --whatsapp-teal: #075E54;
+            --whatsapp-bg: #e5ddd5;
+            --message-green: #dcf8c6;
+            --sidebar-bg: #f0f0f0;
+            --chat-header-bg: #ededed;
+            --border-color: #e0e0e0;
+            --text-primary: #303030;
+            --text-secondary: #667781;
+            --hover-bg: #f5f5f5;
+            --active-bg: #e6f3ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        /* Enhanced Layout */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            background: #f8f9fa;
+        }
+
+        /* Enhanced Sidebar */
+        .sidebar {
+            width: 30%;
+            min-width: 320px;
+            max-width: 420px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Enhanced Header */
+        .sidebar-header {
+            background: var(--whatsapp-teal);
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 25px;
+            transition: background-color 0.2s;
+        }
+
+        .user-info:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: transform 0.2s;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .user-details h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .user-status {
+            font-size: 13px;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: none;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .header-btn:hover {
+            background: rgba(255,255,255,0.15);
+            transform: scale(1.1);
+        }
+
+        /* Enhanced Search */
+        .search-container {
+            padding: 12px;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 12px 10px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 14px;
+            background: #f5f5f5;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--whatsapp-green);
+            background: white;
+            box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Enhanced Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 8px;
+        }
+
+        .filter-tab {
+            flex: 1;
+            padding: 12px 8px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .filter-tab.active {
+            color: var(--whatsapp-green);
+        }
+
+        .filter-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: var(--whatsapp-green);
+            border-radius: 2px;
+        }
+
+        .filter-tab:hover {
+            color: var(--whatsapp-green);
+            background: rgba(37, 211, 102, 0.05);
+        }
+
+        /* Enhanced Chat List */
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .chat-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .chat-item:hover {
+            background: var(--hover-bg);
+        }
+
+        .chat-item.active {
+            background: var(--active-bg);
+            border-left: 4px solid var(--whatsapp-green);
+        }
+
+        .chat-item.pinned {
+            background: linear-gradient(90deg, #fff9e6 0%, white 100%);
+        }
+
+        .chat-content {
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-avatar-container {
+            position: relative;
+            margin-right: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #f0f0f0;
+        }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .status-online { background: #10b981; }
+        .status-away { background: #f59e0b; }
+        .status-offline { background: #6b7280; }
+
+        .chat-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .chat-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-right: auto;
+        }
+
+        .chat-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .chat-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .chat-time.unread {
+            color: var(--whatsapp-green);
+            font-weight: 600;
+        }
+
+        .unread-badge {
+            background: var(--whatsapp-green);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .chat-preview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .last-message {
+            font-size: 14px;
+            color: var(--text-secondary);
+            flex: 1;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .message-status {
+            margin-right: 4px;
+            font-size: 14px;
+        }
+
+        .status-sent { color: #9ca3af; }
+        .status-delivered { color: #9ca3af; }
+        .status-read { color: var(--whatsapp-green); }
+
+        .chat-icons {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pin-icon, .mute-icon {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Enhanced Typing Animation */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            color: var(--whatsapp-green);
+            font-size: 14px;
+        }
+
+        .typing-dots {
+            display: flex;
+            align-items: center;
+            margin-right: 8px;
+        }
+
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            margin-right: 2px;
+            animation: typingDots 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        .typing-dot:nth-child(3) { animation-delay: 0s; margin-right: 0; }
+
+        @keyframes typingDots {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Enhanced Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--whatsapp-bg);
+        }
+
+        /* Enhanced Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            background: white;
+            padding: 40px;
+        }
+
+        .welcome-logo {
+            width: 120px;
+            height: 120px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-logo i {
+            font-size: 60px;
+            color: white;
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        .welcome-btn {
+            background: var(--whatsapp-green);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .welcome-btn:hover {
+            background: var(--whatsapp-green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Enhanced Chat Header */
+        .chat-header {
+            background: var(--chat-header-bg);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .active-chat-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            margin: -4px 0;
+            transition: background-color 0.2s;
+        }
+
+        .active-chat-info:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .active-chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: cover;
+        }
+
+        .active-chat-details h3 {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .active-chat-status {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .active-chat-status.online {
+            color: var(--whatsapp-green);
+        }
+
+        .chat-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .action-btn:hover {
+            background: rgba(0,0,0,0.05);
+            color: var(--text-primary);
+            transform: scale(1.1);
+        }
+
+        /* Enhanced Messages Area */
+        .messages-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(0,0,0,0.05) 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        .message-container {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .message-container.sent {
+            justify-content: flex-end;
+        }
+
+        .message-container.received {
+            justify-content: flex-start;
+        }
+
+        /* Enhanced Message Bubbles */
+        .message-bubble {
+            max-width: 65%;
+            padding: 8px 12px;
+            border-radius: 18px;
+            position: relative;
+            word-wrap: break-word;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            animation: messageSlideIn 0.3s ease-out;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .message-sent {
+            background: linear-gradient(135deg, var(--message-green) 0%, #d4f3b8 100%);
+            border-radius: 18px 18px 4px 18px;
+        }
+
+        .message-received {
+            background: white;
+            border-radius: 18px 18px 18px 4px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .message-content {
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--text-primary);
+        }
+
+        .message-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: rgba(0,0,0,0.5);
+        }
+
+        .message-status-icon {
+            font-size: 12px;
+            color: rgba(0,0,0,0.5);
+        }
+
+        .message-status-icon.read {
+            color: var(--whatsapp-green);
+        }
+
+        /* Enhanced Voice Messages */
+        .voice-message {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 200px;
+            padding: 4px 8px;
+        }
+
+        .voice-play-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--whatsapp-green);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .voice-play-btn:hover {
+            background: var(--whatsapp-green-dark);
+            transform: scale(1.1);
+        }
+
+        .voice-waveform {
+            flex: 1;
+            height: 20px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .voice-progress {
+            height: 100%;
+            background: var(--whatsapp-green);
+            border-radius: 10px;
+            width: 30%;
+            transition: width 0.3s;
+        }
+
+        .voice-duration {
+            font-size: 12px;
+            color: rgba(0,0,0,0.6);
+            white-space: nowrap;
+        }
+
+        /* Enhanced Message Input */
+        .message-input-container {
+            background: var(--chat-header-bg);
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .input-field-container {
+            flex: 1;
+            position: relative;
+            background: white;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .input-field-container:focus-within {
+            border-color: var(--whatsapp-green);
+            box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.1);
+        }
+
+        .message-input {
+            width: 100%;
+            padding: 12px 50px 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            line-height: 1.4;
+            resize: none;
+            max-height: 120px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .message-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .emoji-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .emoji-btn:hover {
+            background: #f0f0f0;
+            color: var(--whatsapp-green);
+        }
+
+        .attach-btn, .send-btn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .attach-btn {
+            background: #f0f0f0;
+            color: var(--text-secondary);
+        }
+
+        .attach-btn:hover {
+            background: #e0e0e0;
+            transform: rotate(45deg);
+        }
+
+        .send-btn {
+            background: var(--whatsapp-green);
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+        }
+
+        .send-btn:hover {
+            background: var(--whatsapp-green-dark);
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Enhanced Emoji Picker */
+        .emoji-picker {
+            position: absolute;
+            bottom: 80px;
+            right: 20px;
+            width: 350px;
+            height: 350px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            border: 1px solid var(--border-color);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .emoji-picker.show { 
+            display: flex; 
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .emoji-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: #f8f9fa;
+        }
+
+        .emoji-categories {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .emoji-cat-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .emoji-cat-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.1);
+        }
+
+        .emoji-cat-btn.active {
+            background: var(--whatsapp-green);
+            transform: scale(1.1);
+        }
+
+        .emoji-grid {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .emoji-category {
+            display: none;
+        }
+
+        .emoji-category.active {
+            display: block;
+        }
+
+        .emoji {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            text-align: center;
+            line-height: 32px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
+
+        .emoji:hover {
+            background: #f0f0f0;
+            transform: scale(1.2);
+        }
+
+        /* Enhanced Modals and Overlays */
+        .voice-recording-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .voice-recording-modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .voice-recording-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); }
+            to { transform: scale(1); }
+        }
+
+        .recording-circle {
+            width: 100px;
+            height: 100px;
+            background: #ff4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+        }
+
+        .recording-circle i {
+            font-size: 40px;
+            color: white;
+        }
+
+        .recording-time {
+            font-size: 24px;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .recording-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .recording-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .recording-btn.cancel {
+            background: #f0f0f0;
+            color: var(--text-primary);
+        }
+
+        .recording-btn.cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .recording-btn.send {
+            background: var(--whatsapp-green);
+            color: white;
+        }
+
+        .recording-btn.send:hover {
+            background: var(--whatsapp-green-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                max-width: none;
+            }
+            
+            .chat-area {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .chat-area.active {
+                transform: translateX(0);
+            }
+            
+            .emoji-picker {
+                width: 320px;
+                bottom: 70px;
+                right: 10px;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .show { display: block !important; }
+        .flex { display: flex !important; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Enhanced Sidebar -->
+        <div class="sidebar">
+            <!-- Enhanced Header -->
+            <div class="sidebar-header">
+                <div class="user-info" onclick="openProfile()">
+                    <img class="user-avatar" id="userAvatar" 
+                         src="https://ui-avatars.com/api/?name=You&background=25D366&color=fff&size=80" 
+                         alt="Your Avatar">
+                    <div class="user-details">
+                        <h3 id="userName">You</h3>
+                        <div class="user-status">
+                            <div class="status-dot"></div>
+                            <span>Available</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="header-btn" onclick="openStatus()" title="Status">
+                        <i class="far fa-circle"></i>
+                    </button>
+                    <button class="header-btn" onclick="createNewChat()" title="New chat">
+                        <i class="fas fa-comment-alt"></i>
+                    </button>
+                    <button class="header-btn" onclick="toggleSettings()" title="Settings">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enhanced Search -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchInput" 
+                           placeholder="Search or start new chat" 
+                           oninput="searchChats(this.value)">
+                </div>
+            </div>
+
+            <!-- Enhanced Filter Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterChats('all', this)">All</button>
+                <button class="filter-tab" onclick="filterChats('unread', this)">Unread</button>
+                <button class="filter-tab" onclick="filterChats('groups', this)">Groups</button>
+            </div>
+
+            <!-- Enhanced Chat List -->
+            <div class="chat-list" id="chatList">
+                <!-- Chats will be populated here -->
+            </div>
+        </div>
+
+        <!-- Enhanced Chat Area -->
+        <div class="chat-area">
+            <!-- Enhanced Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-logo">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h1 class="welcome-title">WhatsApp Web</h1>
+                <p class="welcome-subtitle">
+                    Send and receive messages without keeping your phone online.<br>
+                    Use WhatsApp on up to 4 linked devices and 1 phone at the same time.
+                </p>
+                <button class="welcome-btn" onclick="createNewChat()">
+                    <i class="fas fa-plus"></i>
+                    Start a conversation
+                </button>
+            </div>
+
+            <!-- Enhanced Active Chat -->
+            <div id="activeChat" class="hidden" style="display: flex; flex-direction: column; height: 100%;">
+                <!-- Enhanced Chat Header -->
+                <div class="chat-header">
+                    <div class="active-chat-info" onclick="openChatInfo()">
+                        <img class="active-chat-avatar" id="activeChatAvatar" src="" alt="Contact">
+                        <div class="active-chat-details">
+                            <h3 id="activeChatName">Contact Name</h3>
+                            <p class="active-chat-status" id="activeChatStatus">Click here for contact info</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-actions">
+                        <button class="action-btn" onclick="startVideoCall()" title="Video call">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="action-btn" onclick="startVoiceCall()" title="Voice call">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button class="action-btn" onclick="searchInChat()" title="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button class="action-btn" onclick="toggleChatOptions()" title="Menu">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enhanced Messages Area -->
+                <div class="messages-area" id="messagesArea">
+                    <!-- Messages will be populated here -->
+                </div>
+
+                <!-- Enhanced Typing Indicator -->
+                <div id="typingIndicator" class="hidden" style="padding: 8px 20px;">
+                    <div class="typing-indicator">
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                        <span id="typingUser">Someone is typing...</span>
+                    </div>
+                </div>
+
+                <!-- Enhanced Message Input -->
+                <div class="message-input-container">
+                    <div class="input-wrapper">
+                        <button class="attach-btn" onclick="toggleAttachMenu()" title="Attach">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        
+                        <div class="input-field-container">
+                            <textarea class="message-input" id="messageInput" 
+                                    placeholder="Type a message" rows="1"
+                                    onkeydown="handleKeyDown(event)" 
+                                    oninput="handleInput()"></textarea>
+                            <button class="emoji-btn" onclick="toggleEmojiPicker()" title="Emoji">
+                                <i class="far fa-smile"></i>
+                            </button>
+                        </div>
+                        
+                        <button class="send-btn" id="sendVoiceBtn" onclick="startVoiceRecording()" title="Voice message">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="send-btn hidden" id="sendTextBtn" onclick="sendMessage()" title="Send">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Emoji Picker -->
+    <div class="emoji-picker" id="emojiPicker">
+        <div class="emoji-header">
+            <div class="emoji-categories">
+                <button class="emoji-cat-btn active" onclick="showEmojiCategory('recent', this)" title="Recent">😊</button>
+                <button class="emoji-cat-btn" onclick="showEmojiCategory('people', this)" title="People">😀</button>
+                <button class="emoji-cat-btn" onclick="showEmojiCategory('nature', this)" title="Nature">🌿</button>
+                <button class="emoji-cat-btn" onclick="showEmojiCategory('food', this)" title="Food">🍕</button>
+                <button class="emoji-cat-btn" onclick="showEmojiCategory('activity', this)" title="Activity">⚽</button>
+                <button class="emoji-cat-btn" onclick="showEmojiCategory('travel', this)" title="Travel">🚗</button>
+                <button class="emoji-cat-btn" onclick="showEmojiCategory('objects', this)" title="Objects">💡</button>
+                <button class="emoji-cat-btn" onclick="showEmojiCategory('symbols', this)" title="Symbols">❤️</button>
+            </div>
+        </div>
+        
+        <div class="emoji-grid">
+            <div id="emojiCategory-recent" class="emoji-category active">
+                😀😃😄😁😆😅😂🤣😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🤩🥳
+            </div>
+            <div id="emojiCategory-people" class="emoji-category">
+                😀😃😄😁😆😅😂🤣😊😇🙂🙃😉😌😍🥰😘😗😙😚😋😛😝😜🤪🤨🧐🤓😎🤩🥳😏😒😞😔😟😕🙁☹️😣😖😫😩🥺😢😭😤😠😡🤬🤯😳🥵🥶😱😨😰😥😓🤗🤔🤭🤫🤥😶😐😑😬🙄😯😦😧😮😲🥱😴🤤😪😵🤐🥴🤢🤮🤧😷🤒🤕🤑🤠😈👿👹👺🤡💩👻💀☠️👽👾🤖🎃😺😸😹😻😼😽🙀😿😾👋🤚🖐️✋🖖👌🤏✌️🤞🤟🤘🤙👈👉👆🖕👇☝️👍👎👊✊🤛🤜👏🙌👐🤲🤝🙏✍️💅🤳💪🦾🦿🦵🦶👂🦻👃🧠🫀🫁🦷🦴👀👁️👅👄💋🩸
+            </div>
+            <div id="emojiCategory-nature" class="emoji-category">
+                🌱🌿🍀🍃🌾🌵🌲🌳🌴🌊🌀🌈🌤️⛅🌦️🌧️⛈️🌩️🌨️❄️☀️🌞🌝🌛🌜🌚🌕🌖🌗🌘🌑🌒🌓🌔⭐🌟💫✨☄️🪐🌍🌎🌏🔥💥🌋⛰️🏔️🗻🏕️🏖️🏜️🏝️🏞️
+            </div>
+            <div id="emojiCategory-food" class="emoji-category">
+                🍎🍊🍋🍌🍉🍇🍓🍈🍒🍑🥭🍍🥥🥝🍅🍆🥑🥦🥬🥒🌶️🫑🌽🥕🫒🧄🧅🥔🍠🥐🥖🍞🥨🥯🧀🥚🍳🧈🥞🧇🥓🥩🍗🍖🌭🍔🍟🍕🥪🥙🧆🌮🌯🫔🥗🥘🫕🥫🍝🍜🍲🍛🍣🍱🥟🦪🍤🍙🍚🍘🍥🥠🥮🍢🍡🍧🍨🍦🥧🧁🍰🎂🍮🍭🍬🍫🍿🍩🍪🌰🥜🍯
+            </div>
+            <div id="emojiCategory-activity" class="emoji-category">
+                ⚽🏀🏈⚾🥎🎾🏐🏉🥏🎱🪀🏓🏸🏒🏑🥍🏏🪃🥅⛳🪁🏹🎣🤿🥽🥼🦺⛷️🏂🏄🏇🧘🏌️🏋️🤸🤼🤽🤾🤹🧗🚴🚵🧑‍🦽🧑‍🦼🏃🚶
+            </div>
+            <div id="emojiCategory-travel" class="emoji-category">
+                🚗🚕🚙🚌🚎🏎️🚓🚑🚒🚐🚚🚛🚜🏍️🛵🚲🛴🛹🛺🚁🛸🚀✈️🛫🛬🪂⛵🚤🛥️🛳️⛴️🚢⚓⛽🚧🚦🚥🗺️🗿🗽🗼🏰🏯🏟️🎡🎢🎠⛲⛱️🏖️🏝️🏜️🌋⛰️🏔️🗻🏕️⛺🏠🏡🏘️🏚️🏗️🏭🏢🏬🏣🏤🏥🏦🏨🏪🏫🏩💒🏛️⛪🕌🕍🛕🕋
+            </div>
+            <div id="emojiCategory-objects" class="emoji-category">
+                ⌚📱📲💻⌨️🖥️🖨️🖱️🖲️🕹️🗜️💽💾💿📀📼📷📸📹🎥📽️🎞️📞☎️📟📠📺📻🎙️🎚️🎛️🧭⏱️⏲️⏰🕰️⌛⏳📡🔋🔌💡🔦🕯️🪔🧯🛢️💸💵💴💶💷💰💳💎⚖️🧰🔧🔨⚒️🛠️⛏️🔩⚙️🧱⛓️🧲🔫💣🧨🪓🔪🗡️⚔️🛡️🚬⚰️⚱️🏺🔮📿🧿💈⚗️🔭🔬🕳️🩹🩺💊💉🧬🦠🧫🧪🌡️🧹🧺🧻🚽🚰🚿🛁🛀🧼🪒🧽🧴🛎️🔑🗝️🚪🪑🛋️🛏️🖼️🛍️🛒🎁🎈🎏🎀🎊🎉🎎🏮🎐🧧✉️📩📨📧💌📥📤📦🏷️📪📫📬📭📮📯📜📃📄📑📊📈📉🗒️🗓️📆📅📇🗃️🗳️🗄️📋📁📂🗂️🗞️📰📓📔📒📕📗📘📙📚📖🔖🧷🔗📎🖇️📐📏🧮📌📍✂️🖊️🖋️✒️🖌️🖍️📝
+            </div>
+            <div id="emojiCategory-symbols" class="emoji-category">
+                ❤️🧡💛💚💙💜🖤🤍🤎💔❣️💕💞💓💗💖💘💝💟☮️✝️☪️🕉️☸️✡️🔯🕎☯️☦️🛐⛎♈♉♊♋♌♍♎♏♐♑♒♓🆔⚛️🉑☢️☣️📴📳🈶🈚🈸🈺🈷️✴️🆚💮🉐㊙️㊗️🈴🈵🈹🈲🅰️🅱️🆎🆑🅾️🆘❌⭕🛑⛔📛🚫💯💢♨️🚷🚯🚳🚱🔞📵🚭❗❕❓❔‼️⁉️🔅🔆〽️⚠️🚸🔱⚜️🔰♻️✅🈯💹❇️✳️❎🌐💠Ⓜ️🌀💤🏧🚾♿🅿️🈳🈂️🛂🛃🛄🛅🚹🚺🚼🚻🚮🎦📶🈁🔣ℹ️🔤🔡🔠🆖🆗🆙🆒🆕🆓0️⃣1️⃣2️⃣3️⃣4️⃣5️⃣6️⃣7️⃣8️⃣9️⃣🔟
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Voice Recording Modal -->
+    <div class="voice-recording-modal" id="voiceRecordingModal">
+        <div class="voice-recording-content">
+            <div class="recording-circle">
+                <i class="fas fa-microphone"></i>
+            </div>
+            <div class="recording-time" id="recordingTime">00:00</div>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Recording voice message...</p>
+            <div class="recording-actions">
+                <button class="recording-btn cancel" onclick="cancelVoiceRecording()">Cancel</button>
+                <button class="recording-btn send" onclick="sendVoiceMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="fileInput" accept="*/*" multiple style="display: none;">
+
+    <script>
+        // Enhanced WhatsApp Clone JavaScript
+        class EnhancedWhatsApp {
+            constructor() {
+                this.currentUser = {
+                    id: 'user_' + Date.now(),
+                    name: 'You',
+                    avatar: 'https://ui-avatars.com/api/?name=You&background=25D366&color=fff&size=80',
+                    status: 'Available'
+                };
+                
+                this.activeChat = null;
+                this.chats = [];
+                this.messages = new Map();
+                this.isRecording = false;
+                this.mediaRecorder = null;
+                this.recordingData = [];
+                this.recordingStartTime = null;
+                this.typingTimeouts = new Map();
+                
+                this.init();
+            }
+
+            init() {
+                this.loadDefaultChats();
+                this.renderChatList();
+                this.setupEventListeners();
+                this.startActivitySimulation();
+            }
+
+            loadDefaultChats() {
+                this.chats = [
+                    {
+                        id: 'chat1',
+                        name: 'Alice Smith',
+                        avatar: 'https://ui-avatars.com/api/?name=Alice+Smith&background=FF6B6B&color=fff&size=80',
+                        status: 'online',
+                        lastMessage: 'Hey! How are you doing? 😊',
+                        lastMessageTime: new Date(Date.now() - 300000),
+                        unreadCount: 2,
+                        isPinned: true,
+                        isGroup: false,
+                        isTyping: false,
+                        isMuted: false
+                    },
+                    {
+                        id: 'chat2',
+                        name: 'Bob Johnson',
+                        avatar: 'https://ui-avatars.com/api/?name=Bob+Johnson&background=4ECDC4&color=fff&size=80',
+                        status: 'away',
+                        lastMessage: 'Can we meet tomorrow?',
+                        lastMessageTime: new Date(Date.now() - 3600000),
+                        unreadCount: 0,
+                        isPinned: false,
+                        isGroup: false,
+                        isTyping: false,
+                        isMuted: false
+                    },
+                    {
+                        id: 'chat3',
+                        name: 'Family Group',
+                        avatar: 'https://ui-avatars.com/api/?name=Family+Group&background=45B7D1&color=fff&size=80',
+                        status: 'group',
+                        lastMessage: 'Mom: Don\'t forget dinner on Sunday! 🍽️',
+                        lastMessageTime: new Date(Date.now() - 86400000),
+                        unreadCount: 5,
+                        isPinned: false,
+                        isGroup: true,
+                        isTyping: false,
+                        isMuted: false
+                    },
+                    {
+                        id: 'chat4',
+                        name: 'Work Team',
+                        avatar: 'https://ui-avatars.com/api/?name=Work+Team&background=96CEB4&color=fff&size=80',
+                        status: 'group',
+                        lastMessage: 'Sarah: Meeting at 3 PM 📅',
+                        lastMessageTime: new Date(Date.now() - 7200000),
+                        unreadCount: 0,
+                        isPinned: false,
+                        isGroup: true,
+                        isTyping: false,
+                        isMuted: true
+                    }
+                ];
+                
+                // Initialize sample messages
+                this.messages.set('chat1', [
+                    {
+                        id: 'msg1',
+                        senderId: 'chat1',
+                        content: 'Hey! How was your weekend? 😊',
+                        timestamp: new Date(Date.now() - 86400000),
+                        type: 'text',
+                        status: 'read'
+                    },
+                    {
+                        id: 'msg2',
+                        senderId: this.currentUser.id,
+                        content: 'It was great! Went hiking and had a BBQ with friends. How about yours?',
+                        timestamp: new Date(Date.now() - 86300000),
+                        type: 'text',
+                        status: 'read'
+                    },
+                    {
+                        id: 'msg3',
+                        senderId: 'chat1',
+                        content: 'Sounds amazing! I stayed home and binge-watched Netflix 📺',
+                        timestamp: new Date(Date.now() - 86200000),
+                        type: 'text',
+                        status: 'read'
+                    },
+                    {
+                        id: 'msg4',
+                        senderId: 'chat1',
+                        content: 'Hey! How are you doing? 😊',
+                        timestamp: new Date(Date.now() - 300000),
+                        type: 'text',
+                        status: 'delivered'
+                    }
+                ]);
+            }
+
+            renderChatList() {
+                const chatList = document.getElementById('chatList');
+                chatList.innerHTML = '';
+                
+                // Sort chats: pinned first, then by last message time
+                const sortedChats = [...this.chats].sort((a, b) => {
+                    if (a.isPinned && !b.isPinned) return -1;
+                    if (!a.isPinned && b.isPinned) return 1;
+                    return b.lastMessageTime - a.lastMessageTime;
+                });
+                
+                sortedChats.forEach(chat => {
+                    const chatElement = this.createChatElement(chat);
+                    chatList.appendChild(chatElement);
+                });
+            }
+
+            createChatElement(chat) {
+                const chatDiv = document.createElement('div');
+                chatDiv.className = `chat-item ${this.activeChat?.id === chat.id ? 'active' : ''} ${chat.isPinned ? 'pinned' : ''}`;
+                chatDiv.onclick = () => this.openChat(chat);
+                
+                const statusClass = chat.status === 'online' ? 'status-online' : 
+                                   chat.status === 'away' ? 'status-away' : 'status-offline';
+                
+                chatDiv.innerHTML = `
+                    <div class="chat-content">
+                        <div class="chat-avatar-container">
+                            <img src="${chat.avatar}" alt="${chat.name}" class="chat-avatar">
+                            ${!chat.isGroup ? `<div class="status-indicator ${statusClass}"></div>` : ''}
+                        </div>
+                        
+                        <div class="chat-details">
+                            <div class="chat-header">
+                                <span class="chat-name">${chat.name}</span>
+                                <div class="chat-meta">
+                                    <span class="chat-time ${chat.unreadCount > 0 ? 'unread' : ''}">${this.formatTime(chat.lastMessageTime)}</span>
+                                    ${chat.unreadCount > 0 ? `<span class="unread-badge">${chat.unreadCount > 99 ? '99+' : chat.unreadCount}</span>` : ''}
+                                </div>
+                            </div>
+                            
+                            <div class="chat-preview">
+                                <div class="last-message">
+                                    ${chat.isTyping ? this.getTypingIndicator() : this.formatMessagePreview(chat)}
+                                </div>
+                                <div class="chat-icons">
+                                    ${chat.isPinned ? '<i class="fas fa-thumbtack pin-icon"></i>' : ''}
+                                    ${chat.isMuted ? '<i class="fas fa-volume-mute mute-icon"></i>' : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                return chatDiv;
+            }
+
+            formatMessagePreview(chat) {
+                return chat.lastMessage || 'No messages yet';
+            }
+
+            getTypingIndicator() {
+                return `
+                    <div class="typing-indicator">
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                        typing...
+                    </div>
+                `;
+            }
+
+            openChat(chat) {
+                this.activeChat = chat;
+                chat.unreadCount = 0;
+                
+                // Update UI
+                document.getElementById('welcomeScreen').classList.add('hidden');
+                document.getElementById('activeChat').style.display = 'flex';
+                document.getElementById('activeChatAvatar').src = chat.avatar;
+                document.getElementById('activeChatName').textContent = chat.name;
+                
+                const statusText = chat.isGroup ? `${Math.floor(Math.random() * 50) + 10} participants` :
+                                 chat.status === 'online' ? 'online' :
+                                 chat.status === 'away' ? 'away' : `last seen recently`;
+                document.getElementById('activeChatStatus').textContent = statusText;
+                document.getElementById('activeChatStatus').className = `active-chat-status ${chat.status === 'online' ? 'online' : ''}`;
+                
+                this.renderMessages();
+                this.renderChatList();
+                
+                // Simulate some activity
+                if (Math.random() > 0.7) {
+                    setTimeout(() => this.simulateTyping(chat), 2000);
+                }
+            }
+
+            renderMessages() {
+                if (!this.activeChat) return;
+                
+                const messagesArea = document.getElementById('messagesArea');
+                messagesArea.innerHTML = '';
+                
+                const messages = this.messages.get(this.activeChat.id) || [];
+                
+                messages.forEach(message => {
+                    const messageElement = this.createMessageElement(message);
+                    messagesArea.appendChild(messageElement);
+                });
+                
+                this.scrollToBottom();
+            }
+
+            createMessageElement(message) {
+                const isOwn = message.senderId === this.currentUser.id;
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message-container ${isOwn ? 'sent' : 'received'}`;
+                
+                let content = message.content;
+                if (message.type === 'voice') {
+                    content = `
+                        <div class="voice-message">
+                            <button class="voice-play-btn" onclick="playVoiceMessage('${message.id}')">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="voice-waveform">
+                                <div class="voice-progress"></div>
+                            </div>
+                            <span class="voice-duration">${message.duration || '0:30'}</span>
+                        </div>
+                    `;
+                }
+                
+                const statusIcon = isOwn ? 
+                    `<i class="fas fa-check${message.status === 'read' ? '-double message-status-icon read' : 
+                                           message.status === 'delivered' ? '-double message-status-icon' : 
+                                           ' message-status-icon'} "></i>` : '';
+                
+                messageDiv.innerHTML = `
+                    <div class="message-bubble ${isOwn ? 'message-sent' : 'message-received'}">
+                        <div class="message-content">${content}</div>
+                        <div class="message-meta">
+                            <span class="message-time">${this.formatTime(message.timestamp)}</span>
+                            ${statusIcon}
+                        </div>
+                    </div>
+                `;
+                
+                return messageDiv;
+            }
+
+            sendMessage() {
+                const input = document.getElementById('messageInput');
+                const content = input.value.trim();
+                
+                if (!content || !this.activeChat) return;
+                
+                const message = {
+                    id: 'msg' + Date.now(),
+                    senderId: this.currentUser.id,
+                    content: content,
+                    timestamp: new Date(),
+                    type: 'text',
+                    status: 'sent'
+                };
+                
+                if (!this.messages.has(this.activeChat.id)) {
+                    this.messages.set(this.activeChat.id, []);
+                }
+                
+                this.messages.get(this.activeChat.id).push(message);
+                this.activeChat.lastMessage = content;
+                this.activeChat.lastMessageTime = new Date();
+                
+                input.value = '';
+                this.toggleSendButton();
+                this.renderMessages();
+                this.renderChatList();
+                
+                // Simulate response
+                setTimeout(() => this.simulateResponse(), 1000 + Math.random() * 3000);
+            }
+
+            simulateResponse() {
+                if (!this.activeChat) return;
+                
+                const responses = [
+                    "That's interesting! 🤔",
+                    "I totally agree! 👍",
+                    "Really? Tell me more!",
+                    "Sounds great! 😊",
+                    "Thanks for letting me know 📝",
+                    "Perfect! 💯",
+                    "I see what you mean",
+                    "That makes sense!",
+                    "Good point! 💡",
+                    "Absolutely! ✨"
+                ];
+                
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                
+                const message = {
+                    id: 'msg' + Date.now(),
+                    senderId: this.activeChat.id,
+                    content: response,
+                    timestamp: new Date(),
+                    type: 'text',
+                    status: 'delivered'
+                };
+                
+                this.messages.get(this.activeChat.id).push(message);
+                this.activeChat.lastMessage = response;
+                this.activeChat.lastMessageTime = new Date();
+                
+                this.renderMessages();
+                this.renderChatList();
+            }
+
+            simulateTyping(chat) {
+                chat.isTyping = true;
+                this.renderChatList();
+                
+                if (this.activeChat?.id === chat.id) {
+                    document.getElementById('typingIndicator').classList.remove('hidden');
+                    document.getElementById('typingUser').textContent = chat.name + ' is typing...';
+                }
+                
+                setTimeout(() => {
+                    chat.isTyping = false;
+                    this.renderChatList();
+                    if (this.activeChat?.id === chat.id) {
+                        document.getElementById('typingIndicator').classList.add('hidden');
+                    }
+                }, 2000 + Math.random() * 2000);
+            }
+
+            toggleSendButton() {
+                const input = document.getElementById('messageInput');
+                const voiceBtn = document.getElementById('sendVoiceBtn');
+                const textBtn = document.getElementById('sendTextBtn');
+                
+                if (input.value.trim()) {
+                    voiceBtn.classList.add('hidden');
+                    textBtn.classList.remove('hidden');
+                } else {
+                    voiceBtn.classList.remove('hidden');
+                    textBtn.classList.add('hidden');
+                }
+            }
+
+            setupEventListeners() {
+                // Close emoji picker when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.emoji-picker') && !e.target.closest('.emoji-btn')) {
+                        document.getElementById('emojiPicker').classList.remove('show');
+                    }
+                });
+                
+                // Add emoji click events
+                document.querySelectorAll('.emoji-category').forEach(category => {
+                    category.addEventListener('click', (e) => {
+                        if (e.target.classList.contains('emoji')) {
+                            this.insertEmoji(e.target.textContent);
+                        }
+                    });
+                });
+            }
+
+            insertEmoji(emoji) {
+                const input = document.getElementById('messageInput');
+                input.value += emoji;
+                this.toggleSendButton();
+                
+                // Update recent emojis
+                const recentCategory = document.getElementById('emojiCategory-recent');
+                if (!recentCategory.textContent.includes(emoji)) {
+                    recentCategory.textContent = emoji + recentCategory.textContent.substring(0, 50);
+                }
+                
+                document.getElementById('emojiPicker').classList.remove('show');
+                input.focus();
+            }
+
+            startActivitySimulation() {
+                setInterval(() => {
+                    // Randomly update status
+                    this.chats.forEach(chat => {
+                        if (Math.random() > 0.95) {
+                            chat.status = chat.status === 'online' ? 'away' : 'online';
+                        }
+                    });
+                    
+                    if (this.activeChat) {
+                        this.renderChatList();
+                    }
+                }, 5000);
+            }
+
+            formatTime(date) {
+                const now = new Date();
+                const diff = now - date;
+                
+                if (diff < 60000) return 'now';
+                if (diff < 3600000) return Math.floor(diff / 60000) + 'm';
+                if (date.toDateString() === now.toDateString()) {
+                    return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                }
+                return date.toLocaleDateString([], {month: 'short', day: 'numeric'});
+            }
+
+            scrollToBottom() {
+                const messagesArea = document.getElementById('messagesArea');
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+            }
+        }
+
+        // Initialize the app
+        const whatsapp = new EnhancedWhatsApp();
+
+        // Global functions for HTML events
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                whatsapp.sendMessage();
+            }
+        }
+
+        function handleInput() {
+            const textarea = document.getElementById('messageInput');
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+            whatsapp.toggleSendButton();
+        }
+
+        function sendMessage() {
+            whatsapp.sendMessage();
+        }
+
+        function toggleEmojiPicker() {
+            document.getElementById('emojiPicker').classList.toggle('show');
+        }
+
+        function showEmojiCategory(category, button) {
+            document.querySelectorAll('.emoji-cat-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            document.querySelectorAll('.emoji-category').forEach(cat => cat.classList.remove('active'));
+            document.getElementById('emojiCategory-' + category).classList.add('active');
+        }
+
+        function searchChats(query) {
+            const chatItems = document.querySelectorAll('.chat-item');
+            chatItems.forEach(item => {
+                const name = item.querySelector('.chat-name').textContent.toLowerCase();
+                const visible = name.includes(query.toLowerCase());
+                item.style.display = visible ? 'block' : 'none';
+            });
+        }
+
+        function filterChats(filter, button) {
+            document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
+            button.classList.add('active');
+            
+            const chatItems = document.querySelectorAll('.chat-item');
+            chatItems.forEach(item => {
+                const chatName = item.querySelector('.chat-name').textContent;
+                const chat = whatsapp.chats.find(c => c.name === chatName);
+                
+                let visible = true;
+                if (filter === 'unread' && (!chat || chat.unreadCount === 0)) visible = false;
+                if (filter === 'groups' && (!chat || !chat.isGroup)) visible = false;
+                
+                item.style.display = visible ? 'block' : 'none';
+            });
+        }
+
+        function createNewChat() {
+            const name = prompt('Enter contact name:');
+            if (name) {
+                const newChat = {
+                    id: 'chat_' + Date.now(),
+                    name: name,
+                    avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=25D366&color=fff&size=80`,
+                    status: 'online',
+                    lastMessage: 'Say hello! 👋',
+                    lastMessageTime: new Date(),
+                    unreadCount: 0,
+                    isPinned: false,
+                    isGroup: false,
+                    isTyping: false,
+                    isMuted: false
+                };
+                
+                whatsapp.chats.unshift(newChat);
+                whatsapp.messages.set(newChat.id, []);
+                whatsapp.renderChatList();
+                whatsapp.openChat(newChat);
+            }
+        }
+
+        function startVoiceRecording() {
+            if (!whatsapp.activeChat) return;
+            
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Voice recording is not supported in your browser');
+                return;
+            }
+            
+            navigator.mediaDevices.getUserMedia({ audio: true })
+                .then(stream => {
+                    whatsapp.mediaRecorder = new MediaRecorder(stream);
+                    whatsapp.recordingData = [];
+                    whatsapp.isRecording = true;
+                    whatsapp.recordingStartTime = Date.now();
+                    
+                    whatsapp.mediaRecorder.ondataavailable = event => {
+                        whatsapp.recordingData.push(event.data);
+                    };
+                    
+                    whatsapp.mediaRecorder.start();
+                    document.getElementById('voiceRecordingModal').classList.add('show');
+                    
+                    // Update timer
+                    const updateTimer = () => {
+                        if (!whatsapp.isRecording) return;
+                        
+                        const elapsed = Math.floor((Date.now() - whatsapp.recordingStartTime) / 1000);
+                        const minutes = Math.floor(elapsed / 60);
+                        const seconds = elapsed % 60;
+                        
+                        document.getElementById('recordingTime').textContent = 
+                            `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        
+                        setTimeout(updateTimer, 1000);
+                    };
+                    
+                    updateTimer();
+                })
+                .catch(err => {
+                    console.error('Error accessing microphone:', err);
+                    alert('Could not access microphone. Please check permissions.');
+                });
+        }
+
+        function cancelVoiceRecording() {
+            whatsapp.isRecording = false;
+            if (whatsapp.mediaRecorder) {
+                whatsapp.mediaRecorder.stop();
+                whatsapp.mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+            document.getElementById('voiceRecordingModal').classList.remove('show');
+        }
+
+        function sendVoiceMessage() {
+            whatsapp.isRecording = false;
+            if (whatsapp.mediaRecorder && whatsapp.recordingData.length > 0) {
+                const duration = document.getElementById('recordingTime').textContent;
+                
+                const message = {
+                    id: 'msg' + Date.now(),
+                    senderId: whatsapp.currentUser.id,
+                    content: '🎵 Voice message',
+                    timestamp: new Date(),
+                    type: 'voice',
+                    status: 'sent',
+                    duration: duration
+                };
+                
+                whatsapp.messages.get(whatsapp.activeChat.id).push(message);
+                whatsapp.activeChat.lastMessage = '🎵 Voice message';
+                whatsapp.activeChat.lastMessageTime = new Date();
+                
+                whatsapp.renderMessages();
+                whatsapp.renderChatList();
+                
+                whatsapp.mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+            document.getElementById('voiceRecordingModal').classList.remove('show');
+        }
+
+        // Placeholder functions
+        function openProfile() { console.log('Opening profile...'); }
+        function openStatus() { console.log('Opening status...'); }
+        function toggleSettings() { console.log('Opening settings...'); }
+        function openChatInfo() { console.log('Opening chat info...'); }
+        function startVideoCall() { console.log('Starting video call...'); }
+        function startVoiceCall() { console.log('Starting voice call...'); }
+        function searchInChat() { console.log('Search in chat...'); }
+        function toggleChatOptions() { console.log('Chat options...'); }
+        function toggleAttachMenu() { console.log('Attach menu...'); }
+        function playVoiceMessage(id) { console.log('Playing voice message:', id); }
+
+        console.log('🚀 Enhanced WhatsApp Clone loaded successfully!');
+        console.log('✨ Premium experience with smooth animations and modern design!');
+    </script>
+</body>
+</html>

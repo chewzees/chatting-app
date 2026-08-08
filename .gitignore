@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# User uploads (keep folder + protection files)
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
