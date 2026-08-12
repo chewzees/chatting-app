@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WhatsApp Clone</title>
+    <title>Gilhan — Messages</title>
     <link rel="stylesheet" href="/dist/output.css">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <meta name="theme-color" content="#25D366">
+    <meta name="theme-color" content="#080808">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="WhatsApp Clone">
+    <meta name="apple-mobile-web-app-title" content="Gilhan">
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -18,7 +18,12 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/gilhan-theme.css">
+    <style>
+      body { font-family: "Sora", sans-serif !important; }
+      #authModal { background: radial-gradient(circle at 50% -10%, rgba(255,255,255,.08), transparent 40%), linear-gradient(180deg,#101010,#080808) !important; }
+    </style>
     
     <style>
         .emoji-picker {
@@ -136,7 +141,7 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-200">
+<body class="bg-black text-white transition-colors duration-200">
     <!-- WhatsApp-Style Login/Register Page -->
     <div id="authModal" class="fixed inset-0 bg-gradient-to-br from-green-100 via-white to-green-50 flex items-center justify-center z-50">
         <!-- Background Pattern (WhatsApp style) -->

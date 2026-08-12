@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WhatsApp Web Clone</title>
-    <meta name="theme-color" content="#075E54">
+    <title>Gilhan — Messages</title>
+    <meta name="theme-color" content="#080808">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/gilhan-theme.css">
     <style>
         /* Auth screen — full takeover, centered (uses is-open, not .show — global .show utility breaks overlays) */
         #authOverlay {
@@ -21,7 +25,7 @@
             padding: 24px;
             background:
                 radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37, 211, 102, 0.35), transparent 55%),
-                linear-gradient(165deg, #064e45 0%, #075E54 42%, #0a6b5f 100%);
+                linear-gradient(165deg, #0a0a0a 0%, #101010 42%, #161616 100%);
             font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
         }
         #authOverlay.is-open {
@@ -49,7 +53,7 @@
             height: 52px;
             margin: 0 auto 10px;
             border-radius: 50%;
-            background: #25D366;
+            background: #ece6dc;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -132,7 +136,7 @@
             color: #8696a0;
         }
         #authOverlay .auth-card input:focus {
-            border-color: #25D366;
+            border-color: #ece6dc;
             box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
         }
         #authOverlay .auth-error {
@@ -149,11 +153,11 @@
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            background: #25D366;
+            background: #ece6dc;
             color: #fff;
             transition: background 0.15s, transform 0.1s;
         }
-        #authOverlay .auth-submit:hover { background: #1ebe57; }
+        #authOverlay .auth-submit:hover { background: #d4cdc2; }
         #authOverlay .auth-submit:active { transform: scale(0.98); }
         #authOverlay .auth-switch {
             text-align: center;
@@ -224,11 +228,11 @@
             margin-top: 2px;
         }
         #authOverlay .auth-fill-btn:hover {
-            border-color: #25D366;
+            border-color: #ece6dc;
             background: #f7fdf9;
         }
         #authOverlay .auth-fill-btn.is-selected {
-            border-color: #25D366;
+            border-color: #ece6dc;
             box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.2);
             background: #f0fff6;
         }
@@ -259,7 +263,7 @@
             background: #e2e6ea;
         }
         #authOverlay .auth-manual-toggle i.fa-book {
-            color: #075E54;
+            color: #101010;
         }
         #authOverlay .auth-manual-toggle .auth-manual-chevron {
             margin-left: auto;
@@ -287,7 +291,7 @@
             margin: 12px 0 6px;
             font-size: 12px;
             font-weight: 700;
-            color: #075E54;
+            color: #101010;
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
@@ -341,7 +345,7 @@
         #localVideo {
             position: absolute; right: 12px; bottom: 12px;
             width: 120px; height: 160px; object-fit: cover;
-            border-radius: 8px; border: 2px solid #25D366;
+            border-radius: 8px; border: 2px solid #ece6dc;
         }
         .call-actions { margin-top: 16px; display: flex; justify-content: center; gap: 12px; }
         .call-actions button {
@@ -382,7 +386,7 @@
             height: 36px;
             border-radius: 50%;
             object-fit: cover;
-            background: #25D366;
+            background: #ece6dc;
         }
         #statusModal .status-viewer-meta {
             flex: 1;
@@ -454,7 +458,7 @@
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            background: #25d366;
+            background: #ece6dc;
             color: #fff;
             font-size: 14px;
             line-height: 16px;
@@ -486,7 +490,7 @@
         .status-name { margin: 0; font-size: 15px; }
         .status-time { margin: 2px 0 0; font-size: 12px; color: #667781; }
         .status-count {
-            background: #25d366;
+            background: #ece6dc;
             color: #fff;
             border-radius: 999px;
             min-width: 22px;
@@ -500,18 +504,18 @@
 
         /* Enhanced WhatsApp Styling - Premium Edition - FIXED */
         :root {
-            --whatsapp-green: #25D366;
-            --whatsapp-green-dark: #128C7E;
-            --whatsapp-teal: #075E54;
-            --whatsapp-bg: #e5ddd5;
-            --message-green: #dcf8c6;
-            --sidebar-bg: #f0f0f0;
-            --chat-header-bg: #ededed;
-            --border-color: #e0e0e0;
-            --text-primary: #303030;
-            --text-secondary: #667781;
-            --hover-bg: #f5f5f5;
-            --active-bg: #e6f3ff;
+            --whatsapp-green: #ece6dc;
+            --whatsapp-green-dark: #d4cdc2;
+            --whatsapp-teal: #101010;
+            --whatsapp-bg: #0a0a0a;
+            --message-green: #242424;
+            --sidebar-bg: #101010;
+            --chat-header-bg: #101010;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-primary: #f4f4f4;
+            --text-secondary: #9a9a9a;
+            --hover-bg: rgba(255, 255, 255, 0.04);
+            --active-bg: rgba(236, 230, 220, 0.08);
         }
 
         * {
@@ -1886,7 +1890,7 @@
 
         .settings-nav-item.active {
             background: #d1f4cc;
-            border-right: 3px solid #25d366;
+            border-right: 3px solid #ece6dc;
         }
 
         .settings-nav-icon {
@@ -1900,7 +1904,7 @@
         }
 
         .settings-nav-item.active .settings-nav-icon {
-            color: #25d366;
+            color: #ece6dc;
         }
 
         .settings-nav-text {
@@ -1950,7 +1954,7 @@
         .settings-section-title {
             font-size: 14px;
             font-weight: 600;
-            color: #25d366;
+            color: #ece6dc;
             margin-bottom: 10px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -2019,7 +2023,7 @@
         }
 
         .settings-toggle.active {
-            background: #25d366;
+            background: #ece6dc;
         }
 
         .settings-toggle::after {
@@ -2121,7 +2125,7 @@
 
         .settings-input:focus {
             outline: none;
-            border-color: #25d366;
+            border-color: #ece6dc;
             box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.1);
         }
 
@@ -2136,7 +2140,7 @@
         }
 
         .settings-button.primary {
-            background: #25d366;
+            background: #ece6dc;
             color: white;
         }
 
@@ -2195,7 +2199,7 @@
         .privacy-header {
             padding: 20px;
             border-bottom: 1px solid #e1e8ed;
-            background: #25d366;
+            background: #ece6dc;
             color: white;
             display: flex;
             align-items: center;
@@ -2243,7 +2247,7 @@
         .privacy-section-title {
             font-size: 14px;
             font-weight: 600;
-            color: #25d366;
+            color: #ece6dc;
             margin-bottom: 15px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -2298,12 +2302,12 @@
         }
 
         .privacy-dropdown:hover {
-            border-color: #25d366;
+            border-color: #ece6dc;
             background: #f8f9fa;
         }
 
         .privacy-dropdown.open {
-            border-color: #25d366;
+            border-color: #ece6dc;
             border-bottom-left-radius: 0;
             border-bottom-right-radius: 0;
         }
@@ -2314,7 +2318,7 @@
             left: 0;
             right: 0;
             background: white;
-            border: 1px solid #25d366;
+            border: 1px solid #ece6dc;
             border-top: none;
             border-bottom-left-radius: 8px;
             border-bottom-right-radius: 8px;
@@ -2358,7 +2362,7 @@
 
         .privacy-option.selected {
             background: #e7f3ff;
-            color: #25d366;
+            color: #ece6dc;
             font-weight: 500;
         }
 
@@ -2373,7 +2377,7 @@
         }
 
         .privacy-toggle.active {
-            background: #25d366;
+            background: #ece6dc;
         }
 
         .privacy-toggle::after {
@@ -2439,7 +2443,7 @@
         .wallpaper-header {
             padding: 20px;
             border-bottom: 1px solid #e1e8ed;
-            background: #25d366;
+            background: #ece6dc;
             color: white;
             display: flex;
             align-items: center;
@@ -2487,7 +2491,7 @@
         .wallpaper-section-title {
             font-size: 14px;
             font-weight: 600;
-            color: #25d366;
+            color: #ece6dc;
             margin-bottom: 15px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -2515,7 +2519,7 @@
         }
 
         .wallpaper-option.selected {
-            border-color: #25d366;
+            border-color: #ece6dc;
             box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.3);
         }
 
@@ -2565,7 +2569,7 @@
             right: 8px;
             width: 24px;
             height: 24px;
-            background: #25d366;
+            background: #ece6dc;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -2635,7 +2639,7 @@
         }
 
         body.dark-theme .message-bubble.sent {
-            background: #005c4b;
+            background: #242424;
         }
 
         body.dark-theme .message-bubble.received {
@@ -2678,7 +2682,7 @@
         }
 
         .status-add-btn {
-            background: #25d366;
+            background: #ece6dc;
             border: none;
             border-radius: 50%;
             width: 40px;
@@ -2693,7 +2697,7 @@
         }
 
         .status-add-btn:hover {
-            background: #128c7e;
+            background: #d4cdc2;
             transform: scale(1.1);
         }
 
@@ -2728,7 +2732,7 @@
         }
 
         .status-avatar.has-status {
-            border: 2px solid #25d366;
+            border: 2px solid #ece6dc;
             padding: 2px;
         }
 
@@ -2764,7 +2768,7 @@
 
         .status-count {
             font-size: 12px;
-            color: #25d366;
+            color: #ece6dc;
             background: rgba(37, 211, 102, 0.1);
             padding: 2px 6px;
             border-radius: 10px;
@@ -2811,7 +2815,7 @@
         }
         
         .forum-toggle-btn:hover {
-            color: #128c7e;
+            color: #d4cdc2;
         }
         
         .forum-toggle-btn.collapsed i {
@@ -2823,7 +2827,7 @@
         }
 
         .forum-add-btn {
-            background: #25d366;
+            background: #ece6dc;
             border: none;
             border-radius: 50%;
             width: 40px;
@@ -2838,7 +2842,7 @@
         }
 
         .forum-add-btn:hover {
-            background: #128c7e;
+            background: #d4cdc2;
             transform: scale(1.1);
         }
 
@@ -2869,7 +2873,7 @@
             border-radius: 12px;
             overflow: hidden;
             flex-shrink: 0;
-            background: #25d366;
+            background: #ece6dc;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2878,7 +2882,7 @@
         }
 
         .forum-icon.announcement {
-            background: #128c7e;
+            background: #d4cdc2;
         }
 
         .forum-icon.question {
@@ -2926,7 +2930,7 @@
         .forum-count {
             font-size: 12px;
             color: white;
-            background: #25d366;
+            background: #ece6dc;
             padding: 2px 6px;
             border-radius: 10px;
             font-weight: 500;
@@ -3160,11 +3164,11 @@
         }
 
         .forum-reply-input:focus {
-            border-color: #25d366;
+            border-color: #ece6dc;
         }
 
         .forum-reply-send {
-            background: #25d366;
+            background: #ece6dc;
             color: white;
             border: none;
             border-radius: 50%;
@@ -3179,7 +3183,7 @@
         }
 
         .forum-reply-send:hover {
-            background: #128c7e;
+            background: #d4cdc2;
         }
 
         /* Forum Create Modal */
@@ -3215,7 +3219,7 @@
         .forum-create-header {
             padding: 20px;
             border-bottom: 1px solid #e1e8ed;
-            background: #25d366;
+            background: #ece6dc;
             color: white;
             display: flex;
             align-items: center;
@@ -3266,7 +3270,7 @@
         }
 
         .forum-create-input:focus {
-            border-color: #25d366;
+            border-color: #ece6dc;
         }
 
         .forum-create-textarea {
@@ -3283,7 +3287,7 @@
         }
 
         .forum-create-textarea:focus {
-            border-color: #25d366;
+            border-color: #ece6dc;
         }
 
         .forum-create-select {
@@ -3299,7 +3303,7 @@
         }
 
         .forum-create-select:focus {
-            border-color: #25d366;
+            border-color: #ece6dc;
         }
 
         .forum-create-actions {
@@ -3319,12 +3323,12 @@
         }
 
         .forum-create-button.primary {
-            background: #25d366;
+            background: #ece6dc;
             color: white;
         }
 
         .forum-create-button.primary:hover {
-            background: #128c7e;
+            background: #d4cdc2;
         }
 
         .forum-create-button.secondary {
@@ -3364,7 +3368,7 @@
         
         .forum-icon-upload i {
             font-size: 32px;
-            color: #25d366;
+            color: #ece6dc;
             margin-bottom: 5px;
         }
         
@@ -3431,7 +3435,7 @@
         
         .forum-media-option:hover {
             background: #e1e8ed;
-            color: #25d366;
+            color: #ece6dc;
         }
         
         .forum-media-status {
@@ -3823,7 +3827,7 @@
         .status-create-header {
             padding: 20px;
             border-bottom: 1px solid #e1e8ed;
-            background: #25d366;
+            background: #ece6dc;
             color: white;
             display: flex;
             align-items: center;
@@ -3870,8 +3874,8 @@
         }
 
         .status-create-tab.active {
-            color: #25d366;
-            border-bottom: 2px solid #25d366;
+            color: #ece6dc;
+            border-bottom: 2px solid #ece6dc;
         }
 
         .status-create-panel {
@@ -3910,7 +3914,7 @@
         }
 
         .status-bg-option.selected {
-            border-color: #25d366;
+            border-color: #ece6dc;
         }
 
         .status-photo-upload {
@@ -3925,7 +3929,7 @@
         }
 
         .status-photo-upload:hover {
-            border-color: #25d366;
+            border-color: #ece6dc;
             background: #f8f9fa;
         }
 
@@ -3949,12 +3953,12 @@
         }
 
         .status-create-btn.primary {
-            background: #25d366;
+            background: #ece6dc;
             color: white;
         }
 
         .status-create-btn.primary:hover {
-            background: #128c7e;
+            background: #d4cdc2;
         }
 
         .status-create-btn.secondary {
@@ -4792,7 +4796,7 @@
             to { transform: scale(1) translateY(0); opacity: 1; }
         }
         .custom-modal-header {
-            background: var(--whatsapp-teal, #075E54);
+            background: var(--whatsapp-teal, #101010);
             color: white;
             padding: 16px 20px;
             font-size: 16px;
@@ -4824,7 +4828,7 @@
             box-sizing: border-box;
         }
         .custom-modal-body input:focus {
-            border-color: var(--whatsapp-green, #25D366);
+            border-color: var(--whatsapp-green, #ece6dc);
         }
         .custom-modal-body textarea {
             width: 100%;
@@ -4842,7 +4846,7 @@
             margin-top: 4px;
         }
         .custom-modal-body textarea:focus {
-            border-color: var(--whatsapp-green, #25D366);
+            border-color: var(--whatsapp-green, #ece6dc);
         }
         .custom-modal-footer {
             padding: 12px 20px 16px;
@@ -4861,11 +4865,11 @@
             transition: all 0.2s;
         }
         .custom-modal-btn.primary {
-            background: var(--whatsapp-green, #25D366);
+            background: var(--whatsapp-green, #ece6dc);
             color: white;
         }
         .custom-modal-btn.primary:hover {
-            background: var(--whatsapp-green-dark, #128C7E);
+            background: var(--whatsapp-green-dark, #d4cdc2);
         }
         .custom-modal-btn.secondary {
             background: #f0f0f0;
@@ -4894,7 +4898,7 @@
             color: white;
         }
         body.dark-theme .custom-modal-body input:focus {
-            border-color: var(--whatsapp-green, #25D366);
+            border-color: var(--whatsapp-green, #ece6dc);
         }
         body.dark-theme .custom-modal-btn.secondary {
             background: #374151;
@@ -4935,7 +4939,7 @@
             to { transform: scale(1) translateY(0); opacity: 1; }
         }
         .custom-modal-header {
-            background: var(--whatsapp-teal, #075E54);
+            background: var(--whatsapp-teal, #101010);
             color: white;
             padding: 16px 20px;
             font-size: 16px;
@@ -4963,7 +4967,7 @@
             box-sizing: border-box;
         }
         .custom-modal-body input:focus {
-            border-color: var(--whatsapp-green, #25D366);
+            border-color: var(--whatsapp-green, #ece6dc);
         }
         .custom-modal-footer {
             padding: 12px 20px 16px;
@@ -4981,8 +4985,8 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .custom-modal-btn.primary { background: var(--whatsapp-green, #25D366); color: white; }
-        .custom-modal-btn.primary:hover { background: var(--whatsapp-green-dark, #128C7E); }
+        .custom-modal-btn.primary { background: var(--whatsapp-green, #ece6dc); color: white; }
+        .custom-modal-btn.primary:hover { background: var(--whatsapp-green-dark, #d4cdc2); }
         .custom-modal-btn.secondary { background: #f0f0f0; color: #666; }
         .custom-modal-btn.secondary:hover { background: #e0e0e0; }
         .custom-modal-btn.danger { background: #dc3545; color: white; }
@@ -4990,7 +4994,7 @@
         body.dark-theme .custom-modal-box { background: #1f2937; color: #f3f4f6; }
         body.dark-theme .custom-modal-body { color: #e5e7eb; }
         body.dark-theme .custom-modal-body input { background: #374151; border-color: #4B5563; color: white; }
-        body.dark-theme .custom-modal-body input:focus { border-color: var(--whatsapp-green, #25D366); }
+        body.dark-theme .custom-modal-body input:focus { border-color: var(--whatsapp-green, #ece6dc); }
         body.dark-theme .custom-modal-btn.secondary { background: #374151; color: #d1d5db; }
         body.dark-theme .custom-modal-footer { border-top-color: #374151; }
 
@@ -5015,7 +5019,7 @@
         }
     </style>
 </head>
-<body>
+<body class="dark-theme gilhan">
     <div class="app-container">
         <!-- Enhanced Sidebar -->
         <div class="sidebar">
@@ -5105,18 +5109,18 @@
             <!-- Enhanced Welcome Screen -->
             <div class="welcome-screen" id="welcomeScreen">
                 <div class="welcome-logo">
-                    <i class="fab fa-whatsapp"></i>
+                    <i class="fas fa-comment-dots"></i>
                 </div>
-                <h1 class="welcome-title">WhatsApp Web</h1>
+                <h1 class="welcome-title">Feel the rhythm of your messages</h1>
                 <p class="welcome-subtitle">
-                    Send and receive messages without keeping your phone online.<br>
-                    Use WhatsApp on up to 4 linked devices and 1 phone at the same time.
+                    Private conversations in a calm, editorial space.<br>
+                    Sign in and start talking — across devices, in real time.
                 </p>
                 <button class="welcome-btn" onclick="createNewChat()">
                     <i class="fas fa-plus"></i>
-                    Start a conversation
+                    Begin a conversation
                 </button>
-                <p style="margin-top: 16px; font-size: 13px; color: #667781;">
+                <p style="margin-top: 16px; font-size: 13px; color: #9a9a9a;">
                     Sign in with <strong>demo1</strong> / <strong>demo</strong> and open another browser as <strong>demo2</strong> to chat live.
                 </p>
             </div>
@@ -9290,7 +9294,7 @@
             const isDark = toggle.classList.contains('active');
             
             if (isDark) {
-                document.body.classList.add('dark-theme');
+                document.body.classList.add('dark-theme', 'gilhan');
                 localStorage.setItem('whatsapp_theme', 'dark');
                 saveAppSetting('theme', 'dark');
                 showThemeToast('Dark theme enabled');
@@ -9543,7 +9547,7 @@
         // Help Functions — custom in-app popouts
         async function openHelpCenter() {
             await showCustomAlert(
-                'Frequently asked questions\n\n• How do I start a chat?\n  Tap New chat or Start a conversation.\n\n• How do I use Status?\n  Tap the Status icon in the header.\n\n• Demo accounts\n  demo1 / demo and demo2 / demo in two browsers.\n\n• Messages not syncing?\n  Make sure Apache and MySQL are running.',
+                'Frequently asked questions\n\n• How do I start a chat?\n  Tap New chat or Begin a conversation.\n\n• How do I use Status?\n  Tap the Status icon in the header.\n\n• Demo accounts\n  demo1 / demo and demo2 / demo in two browsers.\n\n• Messages not syncing?\n  Make sure Apache and MySQL are running.',
                 'Help Center'
             );
         }
@@ -9885,7 +9889,7 @@
                 position: fixed;
                 top: 20px;
                 right: 20px;
-                background: ${type === 'error' ? '#ff6b6b' : '#25d366'};
+                background: ${type === 'error' ? '#ff6b6b' : '#ece6dc'};
                 color: white;
                 padding: 12px 20px;
                 border-radius: 8px;
@@ -9950,7 +9954,7 @@
             'pink-gradient': 'linear-gradient(135deg, #ad1457, #e91e63)',
             'orange-gradient': 'linear-gradient(135deg, #e65100, #ff9800)',
             'geometric-1': 'repeating-linear-gradient(45deg, #f5f5f5, #f5f5f5 10px, #e0e0e0 10px, #e0e0e0 20px)',
-            'dots-pattern': 'radial-gradient(circle at 20% 50%, #25d366 20%, transparent 21%), radial-gradient(circle at 70% 50%, #25d366 20%, transparent 21%), #f0f0f0',
+            'dots-pattern': 'radial-gradient(circle at 20% 50%, #ece6dc 20%, transparent 21%), radial-gradient(circle at 70% 50%, #ece6dc 20%, transparent 21%), #f0f0f0',
             'waves-pattern': 'linear-gradient(90deg, #e3f2fd 0%, #bbdefb 25%, #e3f2fd 50%, #bbdefb 75%, #e3f2fd 100%)',
             'hexagon-pattern': 'conic-gradient(from 30deg, #f0f0f0, #e0e0e0, #f0f0f0)',
             'forest-green': 'radial-gradient(ellipse at center, #2e7d32 0%, #1b5e20 70%, #0d3d0f 100%)',
@@ -11124,7 +11128,7 @@
         var selectedStatusBackground = 'default';
 
         const statusBackgrounds = {
-            'default': 'linear-gradient(135deg, #25d366, #128c7e)',
+            'default': 'linear-gradient(135deg, #ece6dc, #d4cdc2)',
             'blue': 'linear-gradient(135deg, #1976d2, #0d47a1)',
             'purple': 'linear-gradient(135deg, #7b1fa2, #4a148c)',
             'pink': 'linear-gradient(135deg, #e91e63, #ad1457)',
@@ -12547,7 +12551,7 @@
                         </div>
                         
                         <div class="wallpaper-option" onclick="selectWallpaper('dots-pattern', 'Polka Dots')">
-                            <div class="wallpaper-preview" style="background: radial-gradient(circle at 20% 50%, #25d366 20%, transparent 21%), radial-gradient(circle at 70% 50%, #25d366 20%, transparent 21%), #f0f0f0; background-size: 30px 30px;">
+                            <div class="wallpaper-preview" style="background: radial-gradient(circle at 20% 50%, #ece6dc 20%, transparent 21%), radial-gradient(circle at 70% 50%, #ece6dc 20%, transparent 21%), #f0f0f0; background-size: 30px 30px;">
                                 <i class="fas fa-check-circle wallpaper-selected-icon"></i>
                                 <div class="wallpaper-overlay">
                                     <div class="wallpaper-name">Polka Dots</div>
@@ -12787,13 +12791,13 @@
                 // Set header based on type
                 if (type === 'prompt') {
                     iconEl.textContent = useMultiline ? '✉️' : '✏️';
-                    header.style.background = 'var(--whatsapp-teal, #075E54)';
+                    header.style.background = 'var(--whatsapp-teal, #101010)';
                 } else if (type === 'confirm') {
                     iconEl.textContent = '⚠️';
                     header.style.background = '#e65100';
                 } else {
                     iconEl.textContent = title.includes('✅') || title.includes('📋') ? '✅' : 'ℹ️';
-                    header.style.background = 'var(--whatsapp-teal, #075E54)';
+                    header.style.background = 'var(--whatsapp-teal, #101010)';
                 }
                 
                 titleEl.textContent = title;
@@ -12959,9 +12963,9 @@
         </script>
         <div class="auth-shell">
             <div class="auth-brand">
-                <div class="auth-brand-icon"><i class="fab fa-whatsapp"></i></div>
-                <h1>WhatsApp Web</h1>
-                <p>Send and receive messages from your computer</p>
+                <div class="auth-brand-icon"><i class="fas fa-comment-dots"></i></div>
+                <h1>Gilhan</h1>
+                <p>Feel the rhythm of every conversation</p>
             </div>
             <div class="auth-card">
                 <div class="auth-tabs" role="tablist">
