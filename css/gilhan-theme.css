@@ -1,0 +1,628 @@
+/**
+ * Gilhan editorial theme — dark concert aesthetic for the chatting app.
+ * Display: Cormorant Garamond · UI: Sora
+ */
+
+:root {
+  --gilhan-bg: #080808;
+  --gilhan-bg-soft: #101010;
+  --gilhan-surface: #161616;
+  --gilhan-elevated: #1c1c1c;
+  --gilhan-line: rgba(255, 255, 255, 0.12);
+  --gilhan-line-strong: rgba(255, 255, 255, 0.28);
+  --gilhan-text: #f4f4f4;
+  --gilhan-muted: #9a9a9a;
+  --gilhan-faint: #6e6e6e;
+  --gilhan-accent: #ece6dc;
+  --gilhan-accent-dim: rgba(236, 230, 220, 0.14);
+  --gilhan-danger: #c45c5c;
+  --gilhan-sent: #242424;
+  --gilhan-received: #141414;
+  --gilhan-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --gilhan-sans: "Sora", "Helvetica Neue", sans-serif;
+  --gilhan-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Remap legacy WhatsApp tokens */
+  --whatsapp-green: #ece6dc;
+  --whatsapp-green-dark: #d4cdc2;
+  --whatsapp-teal: #101010;
+  --whatsapp-bg: #0a0a0a;
+  --message-green: #242424;
+  --sidebar-bg: #101010;
+  --chat-header-bg: #101010;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --text-primary: #f4f4f4;
+  --text-secondary: #9a9a9a;
+  --hover-bg: rgba(255, 255, 255, 0.04);
+  --active-bg: rgba(236, 230, 220, 0.08);
+  --bg-primary: #080808;
+  --bg-secondary: #101010;
+  --bg-tertiary: #1c1c1c;
+}
+
+/* Geometric atmosphere */
+body,
+body.dark-theme {
+  font-family: var(--gilhan-sans) !important;
+  color: var(--gilhan-text) !important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.05), transparent 42%),
+    linear-gradient(180deg, #0c0c0c 0%, #080808 100%) !important;
+  background-attachment: fixed !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at center, transparent 46%, rgba(255, 255, 255, 0.04) 47%, transparent 48%);
+  background-size: 72px 72px, 72px 72px, 100% 100%;
+  animation: gilhanGridDrift 28s linear infinite;
+}
+
+@keyframes gilhanGridDrift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 72px 72px, 72px 72px, 0 0; }
+}
+
+@keyframes gilhanFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gilhanSoftPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background: rgba(16, 16, 16, 0.92) !important;
+  border-right: 1px solid var(--gilhan-line) !important;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-header {
+  background: transparent !important;
+  color: var(--gilhan-text) !important;
+  border-bottom: 1px solid var(--gilhan-line);
+  box-shadow: none !important;
+  padding: 18px 20px !important;
+}
+
+.user-details h3 {
+  font-family: var(--gilhan-serif);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-size: 20px !important;
+}
+
+.user-avatar,
+.active-chat-avatar {
+  border-radius: 2px !important;
+  border: 1px solid var(--gilhan-line-strong) !important;
+}
+
+.header-btn,
+.action-btn,
+.status-add-btn,
+.forum-add-btn,
+.forum-toggle-btn {
+  background: transparent !important;
+  color: var(--gilhan-text) !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+  transition: border-color 0.25s var(--gilhan-ease), background 0.25s var(--gilhan-ease), transform 0.25s var(--gilhan-ease);
+}
+
+.header-btn:hover,
+.action-btn:hover,
+.status-add-btn:hover,
+.forum-add-btn:hover {
+  background: var(--gilhan-accent-dim) !important;
+  border-color: var(--gilhan-line-strong) !important;
+  transform: translateY(-1px);
+}
+
+.search-container,
+.search-wrapper {
+  background: transparent !important;
+}
+
+.search-input {
+  background: var(--gilhan-elevated) !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+  color: var(--gilhan-text) !important;
+}
+
+.search-input:focus {
+  border-color: var(--gilhan-accent) !important;
+  box-shadow: none !important;
+}
+
+.search-icon {
+  color: var(--gilhan-muted) !important;
+}
+
+.filter-tabs {
+  border-bottom: 1px solid var(--gilhan-line) !important;
+  gap: 0 !important;
+  background: transparent !important;
+}
+
+.filter-tab {
+  background: transparent !important;
+  color: var(--gilhan-muted) !important;
+  border: none !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+
+.filter-tab.active {
+  color: var(--gilhan-text) !important;
+  border-bottom-color: var(--gilhan-accent) !important;
+  background: transparent !important;
+}
+
+.chat-item {
+  border-bottom: 1px solid var(--gilhan-line) !important;
+  border-left: 2px solid transparent !important;
+  border-radius: 0 !important;
+}
+
+.chat-item:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.chat-item.active,
+.chat-item.selected {
+  background: var(--gilhan-accent-dim) !important;
+  border-left-color: var(--gilhan-accent) !important;
+}
+
+.chat-name,
+.forum-name,
+.status-name,
+.active-chat-details h3 {
+  color: var(--gilhan-text) !important;
+  font-family: var(--gilhan-sans);
+  font-weight: 500;
+}
+
+.chat-preview,
+.chat-time,
+.forum-description,
+.status-time,
+.active-chat-status {
+  color: var(--gilhan-muted) !important;
+}
+
+.unread-badge,
+.badge,
+.message-count {
+  background: var(--gilhan-accent) !important;
+  color: #111 !important;
+  border-radius: 0 !important;
+  font-weight: 600;
+}
+
+/* Chat area / welcome */
+.chat-area {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.03), transparent 35%),
+    #0a0a0a !important;
+  border-left: none !important;
+}
+
+.welcome-screen {
+  background: transparent !important;
+  animation: gilhanFadeUp 0.8s var(--gilhan-ease) both;
+}
+
+.welcome-logo {
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 18px !important;
+  animation: gilhanSoftPulse 4.5s ease-in-out infinite;
+}
+
+.welcome-logo i {
+  display: none !important;
+}
+
+.welcome-logo::after {
+  content: "Gilhan";
+  font-family: var(--gilhan-serif);
+  font-size: clamp(48px, 8vw, 92px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--gilhan-text);
+  line-height: 0.9;
+}
+
+.welcome-title {
+  font-family: var(--gilhan-serif) !important;
+  font-size: clamp(28px, 4vw, 44px) !important;
+  font-weight: 500 !important;
+  color: var(--gilhan-text) !important;
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+  line-height: 1.1;
+}
+
+.welcome-subtitle {
+  color: var(--gilhan-muted) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.02em;
+  max-width: 42ch !important;
+}
+
+.welcome-btn,
+.btn-primary,
+.primary-btn {
+  background: transparent !important;
+  color: var(--gilhan-text) !important;
+  border: 1px solid var(--gilhan-line-strong) !important;
+  border-radius: 0 !important;
+  padding: 12px 28px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: background 0.25s var(--gilhan-ease), color 0.25s var(--gilhan-ease), transform 0.25s var(--gilhan-ease);
+}
+
+.welcome-btn:hover,
+.btn-primary:hover,
+.primary-btn:hover {
+  background: var(--gilhan-text) !important;
+  color: #0a0a0a !important;
+  transform: translateY(-2px);
+  box-shadow: none !important;
+}
+
+.chat-header-active,
+.chat-header {
+  background: rgba(16, 16, 16, 0.95) !important;
+  border-bottom: 1px solid var(--gilhan-line) !important;
+  color: var(--gilhan-text) !important;
+}
+
+.messages-area,
+.messages-container,
+#messagesContainer {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    #0a0a0a !important;
+  background-size: 100% 48px, auto !important;
+}
+
+.message-bubble {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--gilhan-line);
+}
+
+.message-bubble.sent {
+  background: var(--gilhan-sent) !important;
+  color: var(--gilhan-text) !important;
+  border-color: rgba(236, 230, 220, 0.22) !important;
+}
+
+.message-bubble.received {
+  background: var(--gilhan-received) !important;
+  color: var(--gilhan-text) !important;
+}
+
+.message-time,
+.status-sent,
+.status-delivered {
+  color: var(--gilhan-faint) !important;
+}
+
+.status-read {
+  color: var(--gilhan-accent) !important;
+}
+
+.input-area,
+.message-input-container,
+.chat-input-area {
+  background: #101010 !important;
+  border-top: 1px solid var(--gilhan-line) !important;
+}
+
+.message-input,
+#messageInput,
+textarea.message-input {
+  background: #1a1a1a !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+  color: var(--gilhan-text) !important;
+}
+
+.send-btn,
+.attach-btn,
+.emoji-btn,
+.mic-btn {
+  background: transparent !important;
+  color: var(--gilhan-text) !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+}
+
+.send-btn {
+  background: var(--gilhan-text) !important;
+  color: #0a0a0a !important;
+  border-color: var(--gilhan-text) !important;
+}
+
+/* Auth overlay — concert landing feel */
+#authOverlay {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.08), transparent 40%),
+    linear-gradient(180deg, #101010 0%, #080808 55%, #050505 100%) !important;
+  font-family: var(--gilhan-sans) !important;
+}
+
+#authOverlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at center, transparent 42%, rgba(255, 255, 255, 0.05) 43%, transparent 44%);
+  background-size: 80px 80px, 80px 80px, 100% 100%;
+}
+
+#authOverlay .auth-shell {
+  position: relative;
+  z-index: 1;
+  animation: gilhanFadeUp 0.9s var(--gilhan-ease) both;
+}
+
+#authOverlay .auth-brand {
+  color: var(--gilhan-text) !important;
+  margin-bottom: 8px;
+}
+
+#authOverlay .auth-brand-icon {
+  display: none !important;
+}
+
+#authOverlay .auth-brand h1 {
+  font-family: var(--gilhan-serif) !important;
+  font-size: clamp(48px, 10vw, 84px) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  color: #fff !important;
+}
+
+#authOverlay .auth-brand p {
+  margin-top: 14px !important;
+  max-width: 34ch;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+}
+
+#authOverlay .auth-card {
+  background: rgba(18, 18, 18, 0.88) !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--gilhan-text) !important;
+  backdrop-filter: blur(12px);
+}
+
+#authOverlay .auth-tabs {
+  background: transparent !important;
+  border: 1px solid var(--gilhan-line);
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+#authOverlay .auth-tab {
+  color: var(--gilhan-muted) !important;
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px !important;
+}
+
+#authOverlay .auth-tab.active {
+  background: var(--gilhan-text) !important;
+  color: #0a0a0a !important;
+  box-shadow: none !important;
+}
+
+#authOverlay .auth-card label {
+  color: var(--gilhan-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px !important;
+}
+
+#authOverlay .auth-card input {
+  background: #0e0e0e !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+  color: var(--gilhan-text) !important;
+}
+
+#authOverlay .auth-card input:focus {
+  border-color: var(--gilhan-accent) !important;
+  box-shadow: none !important;
+}
+
+#authOverlay .auth-submit {
+  background: transparent !important;
+  color: var(--gilhan-text) !important;
+  border: 1px solid var(--gilhan-line-strong) !important;
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 12px !important;
+}
+
+#authOverlay .auth-submit:hover {
+  background: #fff !important;
+  color: #0a0a0a !important;
+}
+
+#authOverlay .auth-switch,
+#authOverlay .auth-demo {
+  color: var(--gilhan-muted) !important;
+}
+
+#authOverlay .auth-switch button {
+  color: var(--gilhan-accent) !important;
+}
+
+#authOverlay .auth-autofill {
+  background: #121212 !important;
+  border: 1px solid var(--gilhan-line);
+  border-radius: 0 !important;
+}
+
+#authOverlay .auth-fill-btn {
+  background: transparent !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+  color: var(--gilhan-text) !important;
+}
+
+#authOverlay .auth-fill-btn.is-selected,
+#authOverlay .auth-fill-btn:hover {
+  border-color: var(--gilhan-accent) !important;
+  background: var(--gilhan-accent-dim) !important;
+}
+
+#authOverlay .auth-manual,
+#authOverlay .auth-manual-body {
+  border-color: var(--gilhan-line) !important;
+  background: transparent !important;
+  color: var(--gilhan-muted) !important;
+}
+
+#authOverlay .auth-manual-toggle {
+  color: var(--gilhan-text) !important;
+}
+
+/* Modals / menus / panels */
+.chat-options-menu,
+.settings-modal .settings-container,
+.privacy-modal .privacy-container,
+.wallpaper-modal .wallpaper-container,
+.custom-modal-box,
+.modal-content,
+.emoji-picker,
+.notification-popup,
+.call-panel,
+.forum-create-container,
+.status-create-container,
+.status-create-content {
+  background: #121212 !important;
+  color: var(--gilhan-text) !important;
+  border: 1px solid var(--gilhan-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.chat-options-item:hover,
+.menu-item:hover {
+  background: var(--gilhan-accent-dim) !important;
+}
+
+.forum-section,
+.status-section {
+  border-bottom: 1px solid var(--gilhan-line) !important;
+  background: transparent !important;
+}
+
+.forum-title,
+.status-title {
+  font-family: var(--gilhan-serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  color: var(--gilhan-text) !important;
+}
+
+.status-online { background: #9fbf8f !important; }
+.status-away { background: #c4a574 !important; }
+.status-offline { background: #555 !important; }
+
+.call-end {
+  background: var(--gilhan-danger) !important;
+  border-radius: 0 !important;
+}
+
+/* Dark-theme compatibility overrides */
+body.dark-theme .sidebar,
+body.dark-theme .chat-area,
+body.dark-theme .messages-area,
+body.dark-theme .input-area,
+body.dark-theme .chat-header,
+body.dark-theme .main-container {
+  background: inherit;
+}
+
+body.dark-theme .message-bubble.sent {
+  background: var(--gilhan-sent) !important;
+}
+
+body.dark-theme .message-bubble.received {
+  background: var(--gilhan-received) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+  #authOverlay .auth-brand h1 {
+    font-size: 56px !important;
+  }
+  .welcome-logo::after {
+    font-size: 56px;
+  }
+}
